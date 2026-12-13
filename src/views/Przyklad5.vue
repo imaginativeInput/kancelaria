@@ -49,7 +49,7 @@
             <h2 id="mt5-h" class="disp" style="text-align: center; font-size: 30px; font-weight: 300; line-height: 1.18; letter-spacing: -0.015em">Zespół Adwokatów</h2>
             <div class="frame team-frame"><img src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader"></div>
 
-            <article class="lawyer" aria-labelledby="mt5-jp">
+            <article class="lawyer" v-slide-in aria-labelledby="mt5-jp">
               <h3 id="mt5-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
               <div class="lawyer-row">
                 <div>
@@ -60,7 +60,7 @@
               </div>
             </article>
 
-            <article class="lawyer lawyer--flip" aria-labelledby="mt5-wq">
+            <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="mt5-wq">
               <h3 id="mt5-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
               <div class="lawyer-row">
                 <div>
@@ -71,7 +71,7 @@
               </div>
             </article>
 
-            <article class="lawyer" aria-labelledby="mt5-brk">
+            <article class="lawyer" v-slide-in aria-labelledby="mt5-brk">
               <h3 id="mt5-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko-Korzon</span></h3>
               <div class="lawyer-row">
                 <div>
@@ -195,7 +195,7 @@
           <h2 id="t5-h" class="disp st" style="margin: 0 auto; max-width: 980px; text-align: center; font-size: 48px; font-weight: 300; line-height: 1.16; letter-spacing: -0.015em">Zespół Adwokatów</h2>
           <div class="frame team-frame"><img src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader"></div>
 
-          <article class="lawyer" aria-labelledby="t5-jp">
+          <article class="lawyer" v-slide-in aria-labelledby="t5-jp">
             <div class="lawyer-txt">
               <h3 id="t5-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
               <p class="lawyer-role">adwokat, prowadzi kancelarię, Izba Adwokacka w&nbsp;Warszawie</p>
@@ -204,7 +204,7 @@
             <div class="lawyer-img frame"><img src="../assets/team/jakub-pyszynski.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Jakub Pyszyński"></div>
           </article>
 
-          <article class="lawyer lawyer--flip" aria-labelledby="t5-wq">
+          <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="t5-wq">
             <div class="lawyer-txt">
               <h3 id="t5-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
               <p class="lawyer-role">adwokat</p>
@@ -213,7 +213,7 @@
             <div class="lawyer-img frame"><img src="../assets/team/wiktoria.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Wiktoria Qader"></div>
           </article>
 
-          <article class="lawyer" aria-labelledby="t5-brk">
+          <article class="lawyer" v-slide-in aria-labelledby="t5-brk">
             <div class="lawyer-txt">
               <h3 id="t5-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko-Korzon</span></h3>
               <p class="lawyer-role">adwokat</p>
@@ -298,6 +298,7 @@ import '../assets/h5/fonts/fonts.css';
 import { useIsMobile } from '../composables/useIsMobile';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
+import { vSlideIn } from '../directives/slideIn';
 
 const isMobile = useIsMobile();
 // Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
@@ -363,6 +364,8 @@ useBodyBackground(isMobile, { desktop: '#0D1826', mobile: '#0D1826' });
 .p5-d .k5 .lawyer-img{grid-column:8/span 4;grid-row:1}
 .p5-d .k5 .lawyer--flip .lawyer-txt{grid-column:7/span 6}
 .p5-d .k5 .lawyer--flip .lawyer-img{grid-column:2/span 4}
+/* The text of a row hugs the middle column, as in the flipped rows, so its gap to the portrait does not grow on wide screens */
+.p5-d .k5 .lawyer:not(.lawyer--flip) .lawyer-txt{justify-self:end}
 .p5-d .k5 .lawyer-img img{padding-top:10%}
 .p5-d .k5 .lawyer-name{margin:0;font-size:38px;font-weight:300;line-height:1.15}
 .p5-d .k5 .lawyer-role{margin-top:10px;font-size:16px;line-height:1.5;color:#4A5566}
@@ -422,4 +425,6 @@ useBodyBackground(isMobile, { desktop: '#0D1826', mobile: '#0D1826' });
 .p5-m .k5 .lawyer--flip .lawyer-pic{order:-1}
 .p5-m .k5 .lawyer-role{font-size:14px;line-height:1.45;color:#4A5566}
 .p5-m .k5 .lawyer-bio{margin-top:10px;font-size:15px;line-height:1.6}
+/* Room below the form for the up button (components/nav/NavUp.vue) */
+.p5-m .k5 #kontakt{padding-bottom:48px}
 </style>

@@ -51,3 +51,6 @@ export const CTA = { label: 'Umów konsultację', href: '#kontakt' };
 
 /* Back to the main page with the list of examples (part of this showcase, not of the firm's site). */
 export const BACK = { label: 'Wróć', title: 'Wróć do listy przykładów', to: { name: 'home' } };
+
+/* The button in the bottom-right corner that scrolls one section up (NavUp.vue). */
+export const UP = { label: 'Przewiń o sekcję wyżej' };

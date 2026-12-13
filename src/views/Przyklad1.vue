@@ -42,7 +42,7 @@
           <h2 id="mt1-h" class="disp" style="font-size: 32px; font-weight: 400; line-height: 1.16; letter-spacing: -0.015em">Zespół Adwokatów</h2>
           <img class="team-photo" src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader">
 
-          <article class="lawyer" aria-labelledby="mt1-jp">
+          <article class="lawyer" v-slide-in aria-labelledby="mt1-jp">
             <h3 id="mt1-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
             <div class="lawyer-row">
               <div>
@@ -53,7 +53,7 @@
             </div>
           </article>
 
-          <article class="lawyer lawyer--flip" aria-labelledby="mt1-wq">
+          <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="mt1-wq">
             <h3 id="mt1-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
             <div class="lawyer-row">
               <div>
@@ -64,7 +64,7 @@
             </div>
           </article>
 
-          <article class="lawyer" aria-labelledby="mt1-brk">
+          <article class="lawyer" v-slide-in aria-labelledby="mt1-brk">
             <h3 id="mt1-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko<span style="font-variation-settings: 'opsz' 11">-</span>Korzon</span></h3>
             <div class="lawyer-row">
               <div>
@@ -191,7 +191,7 @@
           <h2 id="t1-h" class="disp st" style="font-size: 50px; font-weight: 400; line-height: 1.14; letter-spacing: -0.015em">Zespół Adwokatów</h2>
           <img class="team-photo" src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader">
 
-          <article class="lawyer" aria-labelledby="t1-jp">
+          <article class="lawyer" v-slide-in aria-labelledby="t1-jp">
             <div class="lawyer-txt">
               <h3 id="t1-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
               <p class="lawyer-role">adwokat, prowadzi kancelarię</p>
@@ -200,7 +200,7 @@
             <img class="lawyer-img" src="../assets/team/jakub-pyszynski.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Jakub Pyszyński">
           </article>
 
-          <article class="lawyer lawyer--flip" aria-labelledby="t1-wq">
+          <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="t1-wq">
             <div class="lawyer-txt">
               <h3 id="t1-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
               <p class="lawyer-role">adwokat</p>
@@ -209,7 +209,7 @@
             <img class="lawyer-img" src="../assets/team/wiktoria.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Wiktoria Qader">
           </article>
 
-          <article class="lawyer" aria-labelledby="t1-brk">
+          <article class="lawyer" v-slide-in aria-labelledby="t1-brk">
             <div class="lawyer-txt">
               <h3 id="t1-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko<span style="font-variation-settings: 'opsz' 11">-</span>Korzon</span></h3>
               <p class="lawyer-role">adwokat</p>
@@ -294,6 +294,7 @@ import '../assets/h1/fonts/fonts.css';
 import { useIsMobile } from '../composables/useIsMobile';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
+import { vSlideIn } from '../directives/slideIn';
 
 const isMobile = useIsMobile();
 // Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
@@ -351,6 +352,8 @@ useBodyBackground(isMobile, { desktop: '#E4E2DC', mobile: '#E4E2DC' });
 .p1-d .k1 .lawyer-img{grid-column:8/span 4;grid-row:1}
 .p1-d .k1 .lawyer--flip .lawyer-txt{grid-column:7/span 6}
 .p1-d .k1 .lawyer--flip .lawyer-img{grid-column:2/span 4}
+/* The text of a row hugs the middle column, as in the flipped rows, so its gap to the portrait does not grow on wide screens */
+.p1-d .k1 .lawyer:not(.lawyer--flip) .lawyer-txt{justify-self:end}
 .p1-d .k1 .lawyer-img{display:block;width:100%;height:auto;padding-top:10%;background:radial-gradient(120% 85% at 50% 22%,#EAE8E3 0%,#D3D0C9 100%)}
 .p1-d .k1 .lawyer-name{margin:0;font-size:40px;font-weight:400;line-height:1.12;letter-spacing:-0.01em}
 .p1-d .k1 .lawyer-role{margin-top:10px;font-size:16px;line-height:1.5;color:#55524D}
@@ -403,4 +406,6 @@ useBodyBackground(isMobile, { desktop: '#E4E2DC', mobile: '#E4E2DC' });
 .p1-m .k1 .lawyer--flip .lawyer-pic{order:-1;margin-right:0;margin-left:-20px}
 .p1-m .k1 .lawyer-role{font-size:14px;line-height:1.45;color:#55524D}
 .p1-m .k1 .lawyer-bio{margin-top:10px;font-size:15px;line-height:1.6}
+/* Room below the form for the up button (components/nav/NavUp.vue) */
+.p1-m .k1 #kontakt{padding-bottom:48px}
 </style>

@@ -17,6 +17,7 @@ import NavBrand from './NavBrand.vue';
 import NavIcon from './NavIcon.vue';
 import NavMenu from './NavMenu.vue';
 import NavMenuButton from './NavMenuButton.vue';
+import NavUp from './NavUp.vue';
 
 const props = defineProps({ theme: themeProp, sections: sectionsProp });
 
@@ -48,6 +49,7 @@ const menuOpen = ref(false);
       </div>
     </nav>
     <NavMenu v-model:open="menuOpen" :theme="theme" :links="links" />
+    <NavUp :theme="theme" />
   </header>
 </template>
 

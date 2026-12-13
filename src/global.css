@@ -6,3 +6,12 @@ html {
 body {
   margin: 0;
 }
+
+/* Links to sections of the page (menu items, "Umów konsultację") and the up button glide there,
+   unless the system asks for reduced motion. New pages and back/forward still jump at once
+   (scrollBehavior in router.js). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

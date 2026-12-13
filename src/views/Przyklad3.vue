@@ -58,7 +58,7 @@
           <h2 id="mt3-h" class="disp" style="font-size: 34px; font-weight: 400; line-height: 1.1; letter-spacing: -0.015em">Zespół Adwokatów</h2>
           <img class="team-photo" src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader">
 
-          <article class="lawyer" aria-labelledby="mt3-jp">
+          <article class="lawyer" v-slide-in aria-labelledby="mt3-jp">
             <h3 id="mt3-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
             <div class="lawyer-row">
               <div>
@@ -69,7 +69,7 @@
             </div>
           </article>
 
-          <article class="lawyer lawyer--flip" aria-labelledby="mt3-wq">
+          <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="mt3-wq">
             <h3 id="mt3-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
             <div class="lawyer-row">
               <div>
@@ -80,7 +80,7 @@
             </div>
           </article>
 
-          <article class="lawyer" aria-labelledby="mt3-brk">
+          <article class="lawyer" v-slide-in aria-labelledby="mt3-brk">
             <h3 id="mt3-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko-Korzon</span></h3>
             <div class="lawyer-row">
               <div>
@@ -215,7 +215,7 @@
         <h2 id="t3-h" class="disp st" style="text-align: center; font-size: 54px; font-weight: 400; line-height: 1.08; letter-spacing: -0.015em">Zespół Adwokatów</h2>
         <img class="team-photo" src="../assets/team/adwokaci.webp" width="2048" height="1365" loading="lazy" decoding="async" alt="Od lewej: adw. Jakub Pyszyński, adw. Beata Romaszko-Korzon i adw. Wiktoria Qader">
 
-        <article class="lawyer" aria-labelledby="t3-jp">
+        <article class="lawyer" v-slide-in aria-labelledby="t3-jp">
           <div class="lawyer-txt">
             <h3 id="t3-jp" class="disp lawyer-name">adw.&nbsp;Jakub Pyszyński</h3>
             <p class="lawyer-role">adwokat, prowadzi kancelarię</p>
@@ -224,7 +224,7 @@
           <img class="lawyer-img" src="../assets/team/jakub-pyszynski.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Jakub Pyszyński">
         </article>
 
-        <article class="lawyer lawyer--flip" aria-labelledby="t3-wq">
+        <article class="lawyer lawyer--flip" v-slide-in aria-labelledby="t3-wq">
           <div class="lawyer-txt">
             <h3 id="t3-wq" class="disp lawyer-name">adw.&nbsp;Wiktoria Qader</h3>
             <p class="lawyer-role">adwokat</p>
@@ -233,7 +233,7 @@
           <img class="lawyer-img" src="../assets/team/wiktoria.webp" width="1000" height="1400" loading="lazy" decoding="async" alt="adw. Wiktoria Qader">
         </article>
 
-        <article class="lawyer" aria-labelledby="t3-brk">
+        <article class="lawyer" v-slide-in aria-labelledby="t3-brk">
           <div class="lawyer-txt">
             <h3 id="t3-brk" class="disp lawyer-name">adw.&nbsp;Beata <span style="white-space: nowrap">Romaszko-Korzon</span></h3>
             <p class="lawyer-role">adwokat</p>
@@ -321,6 +321,7 @@ import '../assets/h3/fonts/fonts.css';
 import { useIsMobile } from '../composables/useIsMobile';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
+import { vSlideIn } from '../directives/slideIn';
 
 const isMobile = useIsMobile();
 // Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
@@ -378,6 +379,8 @@ useBodyBackground(isMobile, { desktop: '#F4F1EC', mobile: '#F4F1EC' });
 .p3-d .k3 .lawyer-img{grid-column:8/span 4;grid-row:1}
 .p3-d .k3 .lawyer--flip .lawyer-txt{grid-column:7/span 6}
 .p3-d .k3 .lawyer--flip .lawyer-img{grid-column:2/span 4}
+/* The text of a row hugs the middle column, as in the flipped rows, so its gap to the portrait does not grow on wide screens */
+.p3-d .k3 .lawyer:not(.lawyer--flip) .lawyer-txt{justify-self:end}
 .p3-d .k3 .lawyer-img{display:block;width:100%;height:auto;padding-top:14%;border-radius:999px 999px 0 0;background:radial-gradient(120% 85% at 50% 22%,#F3ECE6 0%,#DCCBC2 100%);outline:1px solid #C8A56F;outline-offset:10px}
 .p3-d .k3 .lawyer-name{margin:0;font-size:40px;font-weight:400;line-height:1.12;color:#5C1922}
 .p3-d .k3 .lawyer-role{margin-top:10px;font-size:16px;line-height:1.5;color:#5E5357}
@@ -429,4 +432,6 @@ useBodyBackground(isMobile, { desktop: '#F4F1EC', mobile: '#F4F1EC' });
 .p3-m .k3 .lawyer--flip .lawyer-pic{order:-1}
 .p3-m .k3 .lawyer-role{font-size:14px;line-height:1.45;color:#5E5357}
 .p3-m .k3 .lawyer-bio{margin-top:10px;font-size:15px;line-height:1.6}
+/* Room below the form for the up button (components/nav/NavUp.vue) */
+.p3-m .k3 #kontakt{padding-bottom:48px}
 </style>
