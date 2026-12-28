@@ -7,7 +7,9 @@
 
   Colours, 60 / 30 / 10: white, black, żabot green. No others.
   One markup for all widths; only the header differs (phone or desktop).
-  Pictures: scripts/jakub-photos.py.
+  Pictures: scripts/jakub-photos.py. Two are not of him: the signature under "Na piśmie" and the
+  seal under "W tajemnicy" (both in assets/h6) are CC0 photos, made black and white:
+  https://www.rawpixel.com/image/5940901 and https://www.rawpixel.com/image/8717910
 -->
 <script setup>
 import '../assets/h6/fonts/fonts.css';
@@ -18,9 +20,10 @@ import { ADDRESS, CTA, EMAIL, PHONE } from '../components/nav/content';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { useInView } from '../composables/useInView';
 import { useIsMobile } from '../composables/useIsMobile';
-import detailCuff from '../assets/team/detal-mankiet.webp';
+import paper from '../assets/h6/na-pismie.webp';
+import seal from '../assets/h6/w-tajemnicy.webp';
+import portrait from '../assets/team/jakub-noir.webp';
 import detailWatch from '../assets/team/detal-zegarek.webp';
-import detailZabot from '../assets/team/detal-zabot.webp';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#FFFFFF', mobile: '#FFFFFF' });
@@ -44,10 +47,10 @@ const SENTENCE = [
 const chosen = shallowRef(SENTENCE[1]);
 
 const RULES = [
-  { title: 'Jeden adwokat.', text: 'Od początku do końca rozmawiają Państwo ze mną.', img: detailZabot },
-  { title: 'Na piśmie.', text: 'Zakres i wynagrodzenie ustalamy, zanim zacznę.', img: detailCuff },
+  { title: 'Jeden adwokat.', text: 'Od początku do końca rozmawiają Państwo ze mną.', img: portrait, face: true },
+  { title: 'Na piśmie.', text: 'Zakres i wynagrodzenie ustalamy, zanim zacznę.', img: paper },
   { title: 'Dwa dni.', text: 'Odpowiadam najpóźniej po dwóch dniach roboczych.', img: detailWatch },
-  { title: 'W tajemnicy.', text: 'Obowiązuje mnie tajemnica adwokacka, więc tu nic nie widać.', img: null },
+  { title: 'W tajemnicy.', text: 'Obowiązuje mnie tajemnica adwokacka.', img: seal },
 ];
 
 // Folds of the żabot: from wide to narrow, fanning out downwards. x in % of the picture.
@@ -99,7 +102,7 @@ const unfolded = useInView(urgent, '-25%');
         <h2 id="p6-rules" class="h2 wide">Cztery zasady</h2>
         <ul class="rules-list">
           <li v-for="rule in RULES" :key="rule.title" class="rule">
-            <div class="tile"><img v-if="rule.img" :src="rule.img" width="660" height="880" alt="" loading="lazy" decoding="async" /></div>
+            <div class="tile"><img :class="{ face: rule.face }" :src="rule.img" width="660" height="880" alt="" loading="lazy" decoding="async" /></div>
             <h3 class="rule-title wide">{{ rule.title }}</h3>
             <p>{{ rule.text }}</p>
           </li>
@@ -357,7 +360,7 @@ const unfolded = useInView(urgent, '-25%');
   }
 }
 
-/* ── Rules: details of the same photo; the secret one stays black ── */
+/* ── Rules: one black and white picture each ── */
 .rules {
   padding-bottom: clamp(96px, 11vw, 168px);
 }
@@ -376,6 +379,12 @@ const unfolded = useInView(urgent, '-25%');
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* The whole portrait is taller than the tile: keep the head, with a little air above it. */
+.tile img.face {
+  box-sizing: border-box;
+  padding-top: 5%;
+  object-position: top;
 }
 .rule-title {
   margin-top: 26px;
