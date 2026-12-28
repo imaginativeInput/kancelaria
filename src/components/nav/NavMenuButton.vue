@@ -24,6 +24,7 @@ defineProps({
   height: 48px;
   padding: 0;
   border: 1px solid var(--nav-line);
+  border-radius: var(--nav-btn-radius, 0);
   background: var(--nav-btn-bg, transparent);
   color: inherit;
   cursor: pointer;

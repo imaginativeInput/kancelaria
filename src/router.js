@@ -8,6 +8,14 @@ export const examples = [
   { n: '3', name: 'Gabinet', component: () => import('./views/Przyklad3.vue') },
   { n: '4', name: 'Temida', component: () => import('./views/Przyklad4.vue') },
   { n: '5', name: 'Sygnet', component: () => import('./views/Przyklad5.vue') },
+  { n: '6', name: 'Toga', component: () => import('./views/Przyklad6.vue') },
+  { n: '7', name: 'Nitka', component: () => import('./views/Przyklad7.vue') },
+  { n: '8', name: 'Rozmowa', component: () => import('./views/Przyklad8.vue') },
+  { n: '9', name: 'Drobny druk', component: () => import('./views/Przyklad9.vue') },
+  { n: '10', name: 'Kalendarz', component: () => import('./views/Przyklad10.vue') },
+  { n: '11', name: 'Słowo', component: () => import('./views/Przyklad11.vue') },
+  { n: '12', name: 'Wyjście', component: () => import('./views/Przyklad12.vue') },
+  { n: '13', name: 'Fortuna', component: () => import('./views/Przyklad13.vue') },
 ];
 
 const routes = [

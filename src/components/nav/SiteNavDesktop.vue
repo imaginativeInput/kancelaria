@@ -25,13 +25,15 @@ const t = computed(() => NAV_THEMES[props.theme]);
 const links = computed(() => navLinks(props.sections));
 // 'split': menu items left and right of a centred brand; the last item (Kontakt) goes right.
 const split = computed(() => t.value.desktop === 'split');
+// 'halves': brand and menu items keep to the left half of the page, the rest to the right half.
+const halves = computed(() => t.value.desktop === 'halves');
 const startLinks = computed(() => (split.value ? links.value.slice(0, -1) : links.value));
 const endLinks = computed(() => (split.value ? links.value.slice(-1) : []));
 const menuOpen = ref(false);
 </script>
 
 <template>
-  <header class="nav-d" :class="{ 'nav-d--split': split }" :style="t.vars">
+  <header class="nav-d" :class="{ 'nav-d--split': split, 'nav-d--halves': halves }" :style="t.vars">
     <div class="nav-d__top"><NavBack /></div>
     <nav class="nav-d__bar" aria-label="Menu główne">
       <NavBrand v-if="!split" :sub="t.sub" :sub-caps="t.subCaps" />
@@ -141,6 +143,15 @@ const menuOpen = ref(false);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 }
+.nav-d.nav-d--halves .nav-d__bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 50%;
+  gap: 0;
+}
+.nav-d.nav-d--halves .nav-d__links {
+  justify-self: end;
+  padding-right: 22px;
+}
 
 /* 'split': each side gets under half the bar, too little for Kontakt + phone + call to action */
 @media (min-width: 1180.02px) and (max-width: 1300px) {
@@ -155,7 +166,8 @@ const menuOpen = ref(false);
   .nav-d .nav-d__menu-btn {
     display: inline-flex;
   }
-  .nav-d.nav-d--split .nav-d__bar {
+  .nav-d.nav-d--split .nav-d__bar,
+  .nav-d.nav-d--halves .nav-d__bar {
     grid-template-columns: auto minmax(0, 1fr);
   }
 }

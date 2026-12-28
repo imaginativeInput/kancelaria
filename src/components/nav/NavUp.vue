@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
   padding: 0;
   /* the colours of the menu panel, which read well on their own */
   border: 1px solid var(--nav-line);
-  border-radius: var(--nav-radius, 0);
+  border-radius: var(--nav-btn-radius, var(--nav-radius, 0));
   background: var(--nav-menu-bg);
   color: var(--nav-ink);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);

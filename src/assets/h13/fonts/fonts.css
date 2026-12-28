@@ -1,0 +1,22 @@
+/* Bona Nova, cut down to the Polish alphabet and punctuation (see LICENSES.txt) */
+@font-face {
+  font-family: 'Bona Nova';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(bona-regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Bona Nova';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(bona-bold.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Bona Nova';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(bona-italic.woff2) format('woff2');
+}

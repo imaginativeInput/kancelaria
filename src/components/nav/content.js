@@ -10,8 +10,17 @@ const NBSP = '\u00a0';
 const NO_BREAK = '\u2060'; // word joiner: keeps 05-500 on one line
 
 export const NAV_LINKS = [
+  { id: 'slubowanie', label: 'Ślubowanie' },
+  { id: 'majatek', label: 'Majątek' },
   { id: 'kancelaria', label: 'Kancelaria' },
   { id: 'zespol', label: 'Zespół' },
+  { id: 'wyjscia', label: 'Wyjścia' },
+  { id: 'zasady', label: 'Zasady' },
+  { id: 'przebieg', label: 'Jak pracuję' },
+  { id: 'adwokat', label: 'Adwokat' },
+  { id: 'pytania', label: 'Pytania' },
+  { id: 'przeklad', label: 'Po polsku' },
+  { id: 'warunki', label: 'Mój drobny druk' },
   { id: 'kontakt', label: 'Kontakt' },
 ];
 

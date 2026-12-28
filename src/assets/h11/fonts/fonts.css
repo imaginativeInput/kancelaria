@@ -1,0 +1,24 @@
+/* Literata, cut down to the Polish alphabet and punctuation (see LICENSES.txt) */
+/* the letters drawn for large sizes, thin and sharp */
+@font-face {
+  font-family: 'Literata 72';
+  font-style: normal;
+  font-weight: 200 400;
+  font-display: swap;
+  src: url(literata-72.woff2) format('woff2');
+}
+/* for reading */
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(literata-18.woff2) format('woff2');
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(literata-kursywa.woff2) format('woff2');
+}
