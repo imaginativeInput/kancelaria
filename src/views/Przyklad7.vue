@@ -15,6 +15,7 @@
 <script setup>
 import '../assets/h7/fonts/fonts.css';
 import { ref } from 'vue';
+import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
 import { ADDRESS, CTA, EMAIL, PHONE } from '../components/nav/content';
@@ -26,8 +27,8 @@ import { useIsMobile } from '../composables/useIsMobile';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#E3EBE6', mobile: '#E3EBE6' });
-// Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
-const NAV_SECTIONS = ['kancelaria', 'przebieg', 'adwokat', 'kontakt'];
+// The menu lists the sections of this page named in components/blog/sites.js, and the blog.
+const SITE = BLOG_SITES.p7;
 
 const STEPS = [
   { title: 'Rozmawiamy.', text: 'Pierwsze spotkanie: sytuacja, możliwości, koszt.' },
@@ -126,8 +127,8 @@ function contactThread({ w }, at) {
 
 <template>
   <div class="p7">
-    <SiteNavMobile v-if="isMobile" theme="p7" :sections="NAV_SECTIONS" />
-    <SiteNavDesktop v-else theme="p7" :sections="NAV_SECTIONS" />
+    <SiteNavMobile v-if="isMobile" theme="p7" :sections="SITE.sections" :blog="SITE.blog" />
+    <SiteNavDesktop v-else theme="p7" :sections="SITE.sections" :blog="SITE.blog" />
 
     <main>
       <section class="hero pad">

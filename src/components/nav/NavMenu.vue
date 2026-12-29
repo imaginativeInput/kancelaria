@@ -7,18 +7,21 @@
 -->
 <script setup>
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { ADDRESS, CTA, EMAIL, PHONE } from './content';
+import { ADDRESS, CTA, EMAIL, PHONE, sectionTarget } from './content';
 import { NAV_THEMES, themeProp } from './themes';
 import NavBrand from './NavBrand.vue';
 import NavIcon from './NavIcon.vue';
+import NavLink from './NavLink.vue';
 
 const open = defineModel('open', { type: Boolean, default: false });
 const props = defineProps({
   theme: themeProp,
   links: { type: Array, required: true }, // from navLinks()
+  home: String, // on the blog only: address of the main page
 });
 
 const t = computed(() => NAV_THEMES[props.theme]);
+const cta = computed(() => sectionTarget('kontakt', props.home));
 const dialog = ref(null);
 
 watch(open, (isOpen) => {
@@ -68,13 +71,13 @@ onBeforeUnmount(close);
     <dialog id="nav-menu" ref="dialog" class="nav-menu" :style="t.vars" aria-label="Menu" @close="close" @click="onDialogClick">
       <div class="nav-menu__inner">
         <div class="nav-menu__top">
-          <NavBrand size="mobile" :sub="t.sub" :sub-caps="t.subCaps" @click="close" />
+          <NavBrand size="mobile" :sub="t.sub" :sub-caps="t.subCaps" :to="home" @click="close" />
           <button class="nav-menu__close" type="button" aria-label="Zamknij menu" autofocus @click="close"><NavIcon name="close" /></button>
         </div>
 
         <nav aria-label="Menu główne">
           <ul class="nav-menu__links">
-            <li v-for="link in links" :key="link.id"><a class="nav-menu__link" :href="link.href" @click="close"><span>{{ link.label }}</span><NavIcon name="arrow" :size="22" /></a></li>
+            <li v-for="link in links" :key="link.id"><NavLink class="nav-menu__link" :to="link.to" :href="link.href" v-bind="link.attrs" @click="close"><span>{{ link.label }}</span><NavIcon name="arrow" :size="22" /></NavLink></li>
           </ul>
         </nav>
 
@@ -83,7 +86,7 @@ onBeforeUnmount(close);
           <a class="nav-menu__phone" :href="PHONE.href"><NavIcon name="phone" :size="18" /><span>{{ PHONE.label }}</span></a>
           <a class="nav-menu__detail" :href="EMAIL.href">{{ EMAIL.label }}</a>
           <a class="nav-menu__detail" :href="ADDRESS.href" target="_blank" rel="noopener">{{ ADDRESS.label }}</a>
-          <a class="nav-menu__cta" :href="CTA.href" @click="close">{{ CTA.label }}</a>
+          <NavLink class="nav-menu__cta" v-bind="cta" @click="close">{{ CTA.label }}</NavLink>
         </div>
       </div>
     </dialog>
@@ -170,6 +173,11 @@ onBeforeUnmount(close);
   font-weight: var(--nav-menu-link-weight);
   line-height: 1.1;
   text-decoration: none;
+}
+.nav-menu .nav-menu__link[aria-current] span {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
 }
 .nav-menu .nav-menu__link svg {
   flex: none;

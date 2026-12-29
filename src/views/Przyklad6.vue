@@ -14,6 +14,7 @@
 <script setup>
 import '../assets/h6/fonts/fonts.css';
 import { ref, shallowRef } from 'vue';
+import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
 import { ADDRESS, CTA, EMAIL, PHONE } from '../components/nav/content';
@@ -27,8 +28,8 @@ import detailWatch from '../assets/team/detal-zegarek.webp';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#FFFFFF', mobile: '#FFFFFF' });
-// Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
-const NAV_SECTIONS = ['kancelaria', 'zasady', 'kontakt'];
+// The menu lists the sections of this page named in components/blog/sites.js, and the blog.
+const SITE = BLOG_SITES.p6;
 
 // One sentence names the fields of law. Each field can be pressed; the line below then says what
 // it covers. `after` stays on the same line as the word.
@@ -72,8 +73,8 @@ const unfolded = useInView(urgent, '-25%');
 <template>
   <div class="p6">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p6" :sections="NAV_SECTIONS" />
-      <SiteNavDesktop v-else theme="p6" :sections="NAV_SECTIONS" />
+      <SiteNavMobile v-if="isMobile" theme="p6" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavDesktop v-else theme="p6" :sections="SITE.sections" :blog="SITE.blog" />
     </div>
 
     <main>

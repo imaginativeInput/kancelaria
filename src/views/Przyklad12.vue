@@ -16,6 +16,7 @@
 import { ref } from 'vue';
 import '../assets/h12/fonts/fonts.css';
 import sky from '../assets/h12/chmury.webp';
+import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import AjarDoor from '../components/doors/AjarDoor.vue';
 import Corridor from '../components/doors/Corridor.vue';
@@ -28,8 +29,8 @@ import { useIsMobile } from '../composables/useIsMobile';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#C6DFEC', mobile: '#C6DFEC' });
-// Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
-const NAV_SECTIONS = ['kancelaria', 'wyjscia', 'zasady', 'kontakt'];
+// The menu lists the sections of this page named in components/blog/sites.js, and the blog.
+const SITE = BLOG_SITES.p12;
 
 // What the law leaves open. Checked against the unified texts of the codes of November and
 // December 2026: art. 367 § 1 k.p.c. and art. 444 § 1 k.p.k.; art. 246 § 1 k.p.k.; art. 505 k.p.c.
@@ -53,8 +54,8 @@ const ROOMS = [
 <template>
   <div class="p12" :style="{ '--clouds': `url(${sky})` }">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p12" :sections="NAV_SECTIONS" />
-      <SiteNavDesktop v-else theme="p12" :sections="NAV_SECTIONS" />
+      <SiteNavMobile v-if="isMobile" theme="p12" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavDesktop v-else theme="p12" :sections="SITE.sections" :blog="SITE.blog" />
     </div>
 
     <main>

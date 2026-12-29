@@ -1,23 +1,26 @@
 <!--
-  The firm's name and subtitle, linking to the top of the page. Typography comes from the
+  The firm's name and subtitle, linking to the top of the page, or from the blog to the main page
+  (`to`). Typography comes from the
   theme's --nav-brand-* properties, set by the header or menu panel around it.
 -->
 <script setup>
 import { BRAND } from './content';
+import NavLink from './NavLink.vue';
 
 defineProps({
   sub: { type: String, required: true },
   subCaps: Boolean, // subtitle in spaced capitals (Temida: PIASECZNO)
   size: { type: String, default: 'desktop', validator: (size) => ['desktop', 'mobile'].includes(size) },
   centered: Boolean,
+  to: String, // on the blog only: address of the main page
 });
 </script>
 
 <template>
-  <a class="nav-brand" :class="[`nav-brand--${size}`, { 'nav-brand--centered': centered }]" :href="BRAND.href" :aria-label="BRAND.label">
+  <NavLink class="nav-brand" :class="[`nav-brand--${size}`, { 'nav-brand--centered': centered }]" :to="to" :href="BRAND.href" :aria-label="BRAND.label">
     <span class="nav-brand__name">{{ BRAND.name }}</span>
     <span class="nav-brand__sub" :class="{ 'nav-brand__sub--caps': subCaps }">{{ sub }}</span>
-  </a>
+  </NavLink>
 </template>
 
 <style scoped>

@@ -1,0 +1,9 @@
+/*
+  The examples that have a blog. `sections` are the sections of the example's main page that its
+  menu lists; the menu of the blog lists the same ones and leads back to them.
+*/
+export const BLOG_SITES = {
+  p6: { home: '/przyklad-6', blog: '/przyklad-6/blog', sections: ['kancelaria', 'zasady', 'kontakt'] },
+  p7: { home: '/przyklad-7', blog: '/przyklad-7/blog', sections: ['kancelaria', 'przebieg', 'adwokat', 'kontakt'] },
+  p12: { home: '/przyklad-12', blog: '/przyklad-12/blog', sections: ['kancelaria', 'wyjscia', 'zasady', 'kontakt'] },
+};

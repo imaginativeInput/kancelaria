@@ -7,6 +7,8 @@
 
   theme     key of NAV_THEMES (themes.js): colours, fonts and layout of one example
   sections  ids of the page's sections the menu links to (content.js); default all
+  blog      address of the example's blog, if it has one
+  home      on the blog only: address of the main page, where the sections are
 -->
 <script setup>
 import { computed, ref } from 'vue';
@@ -19,10 +21,10 @@ import NavMenu from './NavMenu.vue';
 import NavMenuButton from './NavMenuButton.vue';
 import NavUp from './NavUp.vue';
 
-const props = defineProps({ theme: themeProp, sections: sectionsProp });
+const props = defineProps({ theme: themeProp, sections: sectionsProp, blog: String, home: String });
 
 const t = computed(() => NAV_THEMES[props.theme]);
-const links = computed(() => navLinks(props.sections));
+const links = computed(() => navLinks(props.sections, props));
 // 'centered': phone button left, brand in the middle, menu button right.
 const centered = computed(() => t.value.mobile === 'centered');
 const menuOpen = ref(false);
@@ -33,10 +35,10 @@ const menuOpen = ref(false);
     <div class="nav-m__top"><NavBack /></div>
     <div class="nav-m__bar" :class="{ 'nav-m__bar--centered': centered }">
       <a v-if="centered" class="nav-m__phone" :href="PHONE.href" :aria-label="`Zadzwoń: ${PHONE.label}`"><NavIcon name="phone" :size="18" /></a>
-      <NavBrand size="mobile" :sub="t.sub" :sub-caps="t.subCaps" :centered="centered" />
+      <NavBrand size="mobile" :sub="t.sub" :sub-caps="t.subCaps" :to="home" :centered="centered" />
       <NavMenuButton :expanded="menuOpen" @click="menuOpen = true" />
     </div>
-    <NavMenu v-model:open="menuOpen" :theme="theme" :links="links" />
+    <NavMenu v-model:open="menuOpen" :theme="theme" :links="links" :home="home" />
     <NavUp :theme="theme" />
   </header>
 </template>

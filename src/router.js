@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { findPost } from './components/blog/posts';
 import HomeView from './views/HomeView.vue';
 
 export const examples = [
@@ -8,13 +9,13 @@ export const examples = [
   { n: '3', name: 'Gabinet', component: () => import('./views/Przyklad3.vue') },
   { n: '4', name: 'Temida', component: () => import('./views/Przyklad4.vue') },
   { n: '5', name: 'Sygnet', component: () => import('./views/Przyklad5.vue') },
-  { n: '6', name: 'Toga', component: () => import('./views/Przyklad6.vue') },
-  { n: '7', name: 'Nitka', component: () => import('./views/Przyklad7.vue') },
+  { n: '6', name: 'Toga', component: () => import('./views/Przyklad6.vue'), blog: () => import('./views/Przyklad6Blog.vue') },
+  { n: '7', name: 'Nitka', component: () => import('./views/Przyklad7.vue'), blog: () => import('./views/Przyklad7Blog.vue') },
   { n: '8', name: 'Rozmowa', component: () => import('./views/Przyklad8.vue') },
   { n: '9', name: 'Drobny druk', component: () => import('./views/Przyklad9.vue') },
   { n: '10', name: 'Kalendarz', component: () => import('./views/Przyklad10.vue') },
   { n: '11', name: 'Słowo', component: () => import('./views/Przyklad11.vue') },
-  { n: '12', name: 'Wyjście', component: () => import('./views/Przyklad12.vue') },
+  { n: '12', name: 'Wyjście', component: () => import('./views/Przyklad12.vue'), blog: () => import('./views/Przyklad12Blog.vue') },
   { n: '13', name: 'Fortuna', component: () => import('./views/Przyklad13.vue') },
 ];
 
@@ -26,6 +27,19 @@ const routes = [
     component: ex.component,
     meta: { title: `Przykład ${ex.n} · ${ex.name} · Kancelaria Adwokacka Jakub Pyszyński` },
   })),
+  // The blogs: the list of posts, and with a slug one post.
+  ...examples
+    .filter((ex) => ex.blog)
+    .map((ex) => ({
+      path: `/przyklad-${ex.n}/blog/:slug?`,
+      name: `przyklad-${ex.n}-blog`,
+      component: ex.blog,
+      // an address of a post that is not there leads to the list
+      beforeEnter: (to) => !to.params.slug || findPost(to.params.slug) ? true : `/przyklad-${ex.n}/blog`,
+      meta: {
+        title: (to) => [findPost(to.params.slug)?.title, 'Blog', `Przykład ${ex.n}`, ex.name, 'Kancelaria Adwokacka Jakub Pyszyński'].filter(Boolean).join(' · '),
+      },
+    })),
   { path: '/:pathMatch(.*)*', redirect: '/' },
 ];
 
@@ -34,15 +48,17 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, savedPosition) {
     // Back/forward and a new page jump at once ('instant' overrides the smooth scrolling of
-    // global.css); a link to a section of the same page glides there.
+    // global.css); a link to a section of the same page glides there, and one from another page
+    // (the blog) lands on it.
     if (savedPosition) return { ...savedPosition, behavior: 'instant' };
-    if (to.hash && to.path === from.path) return { el: to.hash };
+    if (to.hash) return { el: to.hash, ...(to.path !== from.path && { behavior: 'instant' }) };
     return { top: 0, behavior: 'instant' };
   },
 });
 
 router.afterEach((to) => {
-  if (to.meta.title) document.title = to.meta.title;
+  const { title } = to.meta;
+  if (title) document.title = typeof title === 'function' ? title(to) : title;
 });
 
 export default router;

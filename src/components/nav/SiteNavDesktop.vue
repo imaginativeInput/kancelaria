@@ -7,22 +7,26 @@
 
   theme     key of NAV_THEMES (themes.js): colours, fonts and layout of one example
   sections  ids of the page's sections the menu links to (content.js); default all
+  blog      address of the example's blog, if it has one
+  home      on the blog only: address of the main page, where the sections are
 -->
 <script setup>
 import { computed, ref } from 'vue';
-import { CTA, PHONE, navLinks, sectionsProp } from './content';
+import { CTA, PHONE, navLinks, sectionTarget, sectionsProp } from './content';
 import { NAV_THEMES, themeProp } from './themes';
 import NavBack from './NavBack.vue';
 import NavBrand from './NavBrand.vue';
 import NavIcon from './NavIcon.vue';
+import NavLink from './NavLink.vue';
 import NavMenu from './NavMenu.vue';
 import NavMenuButton from './NavMenuButton.vue';
 import NavUp from './NavUp.vue';
 
-const props = defineProps({ theme: themeProp, sections: sectionsProp });
+const props = defineProps({ theme: themeProp, sections: sectionsProp, blog: String, home: String });
 
 const t = computed(() => NAV_THEMES[props.theme]);
-const links = computed(() => navLinks(props.sections));
+const links = computed(() => navLinks(props.sections, props));
+const cta = computed(() => sectionTarget('kontakt', props.home));
 // 'split': menu items left and right of a centred brand; the last item (Kontakt) goes right.
 const split = computed(() => t.value.desktop === 'split');
 // 'halves': brand and menu items keep to the left half of the page, the rest to the right half.
@@ -36,21 +40,21 @@ const menuOpen = ref(false);
   <header class="nav-d" :class="{ 'nav-d--split': split, 'nav-d--halves': halves }" :style="t.vars">
     <div class="nav-d__top"><NavBack /></div>
     <nav class="nav-d__bar" aria-label="Menu główne">
-      <NavBrand v-if="!split" :sub="t.sub" :sub-caps="t.subCaps" />
+      <NavBrand v-if="!split" :sub="t.sub" :sub-caps="t.subCaps" :to="home" />
       <ul class="nav-d__links">
-        <li v-for="link in startLinks" :key="link.id"><a class="nav-d__link" :href="link.href">{{ link.label }}</a></li>
+        <li v-for="link in startLinks" :key="link.id"><NavLink class="nav-d__link" :to="link.to" :href="link.href" v-bind="link.attrs">{{ link.label }}</NavLink></li>
       </ul>
-      <NavBrand v-if="split" :sub="t.sub" :sub-caps="t.subCaps" centered />
+      <NavBrand v-if="split" :sub="t.sub" :sub-caps="t.subCaps" :to="home" centered />
       <div class="nav-d__actions">
         <ul v-if="endLinks.length" class="nav-d__links">
-          <li v-for="link in endLinks" :key="link.id"><a class="nav-d__link" :href="link.href">{{ link.label }}</a></li>
+          <li v-for="link in endLinks" :key="link.id"><NavLink class="nav-d__link" :to="link.to" :href="link.href" v-bind="link.attrs">{{ link.label }}</NavLink></li>
         </ul>
         <a class="nav-d__phone" :href="PHONE.href"><NavIcon name="phone" :size="16" /><span>{{ PHONE.label }}</span></a>
-        <a class="nav-d__cta" :href="CTA.href">{{ CTA.label }}</a>
+        <NavLink class="nav-d__cta" v-bind="cta">{{ CTA.label }}</NavLink>
         <NavMenuButton class="nav-d__menu-btn" :expanded="menuOpen" @click="menuOpen = true" />
       </div>
     </nav>
-    <NavMenu v-model:open="menuOpen" :theme="theme" :links="links" />
+    <NavMenu v-model:open="menuOpen" :theme="theme" :links="links" :home="home" />
     <NavUp :theme="theme" />
   </header>
 </template>
@@ -102,6 +106,7 @@ const menuOpen = ref(false);
   padding: 0 13px;
 }
 .nav-d .nav-d__link:hover,
+.nav-d .nav-d__link[aria-current],
 .nav-d .nav-d__phone:hover {
   text-decoration-line: underline;
 }

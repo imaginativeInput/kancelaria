@@ -80,6 +80,26 @@ Polish and the deadlines, and they need another look whenever the codes change.
 For a payment order the page counts two weeks, the term in "postępowanie upominawcze"; in
 "postępowanie nakazowe" it is a month, and the page says so.
 
+## Blog
+
+Przykład 6, 7 and 12 have a blog: a list of posts, and each post on its own address. The menu of
+these pages has the item "Blog"; on the blog the other items lead back to the main page.
+
+| Path | Page | View |
+| --- | --- | --- |
+| `/przyklad-6/blog`, `/przyklad-6/blog/<slug>` | "Z drugiej strony": every post lies across the white and the black half | `Przyklad6Blog.vue` |
+| `/przyklad-7/blog`, `/przyklad-7/blog/<slug>` | "Wątki": the thread ties a loop round each time limit and ends in the ball | `Przyklad7Blog.vue` |
+| `/przyklad-12/blog`, `/przyklad-12/blog/<slug>` | "Od progu": every post is a door with the time one has written on it | `Przyklad12Blog.vue` |
+
+The posts are in `src/components/blog/posts.js`, the same for all three; a new one needs only a new
+entry there. An address of a post that does not exist leads to the list. **The three posts are
+samples.** Before a blog goes live, the advocate has to check or replace them; `law` in each names
+the provisions to check against.
+
+To give another example a blog: add it to `BLOG_SITES` (`src/components/blog/sites.js`), pass
+`:blog="SITE.blog"` to the navigation of its page, write its view and name it as `blog` in
+`examples` (`src/router.js`).
+
 ## Responsiveness
 
 Przykład 6 to 10 have one markup for all widths; only the header is switched. In 1 to 5,
@@ -161,6 +181,7 @@ All examples use one navigation, in `src/components/nav`:
 | `NavBack.vue` | The "Wróć" button on a row above both headers, back to the main page with the list of examples. |
 | `NavUp.vue` | The button in the bottom-right corner that scrolls one section up. It appears after half a screen of scrolling. |
 | `NavMenu.vue` | The menu panel both buttons open: a modal `<dialog>`, full screen on phones and a side panel on wider screens. |
+| `NavLink.vue` | A link that is a route of the app or an anchor on the page. |
 | `NavBrand.vue`, `NavMenuButton.vue`, `NavIcon.vue` | Parts used by the above. |
 | `content.js` | What the menu says: items, phone, e-mail, address, the "Umów konsultację" button, "Wróć". |
 | `themes.js` | How it looks in each example: colours, fonts and layout as CSS custom properties (`--nav-*`). |
@@ -171,6 +192,9 @@ A page uses it like this:
 <SiteNavDesktop theme="p1" :sections="NAV_SECTIONS" />  <!-- desktop markup -->
 <SiteNavMobile theme="p1" :sections="NAV_SECTIONS" />   <!-- phone markup -->
 ```
+
+`blog` (the address of the example's blog) adds the item "Blog" before "Kontakt". On the blog, `home`
+(the address of the main page) makes the section items, the brand and "Umów konsultację" lead back.
 
 - `theme` is a key of `NAV_THEMES` in `themes.js` (`p1`, `p2`, `p2b`, `p3` … `p10`).
 - `sections` lists the ids of the page's sections the menu should link to. A page
