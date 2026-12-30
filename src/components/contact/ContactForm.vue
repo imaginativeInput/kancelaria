@@ -59,10 +59,10 @@ async function submit() {
         <div class="cf-select">
           <select :id="`${id}-type`" class="cf-field" name="type" required>
             <option value="">Proszę wybrać</option>
-            <option>Sprawy rodzinne</option>
             <option>Sprawy karne</option>
             <option>Sprawy cywilne</option>
             <option>Spadki i nieruchomości</option>
+            <option>Sprawy rodzinne</option>
             <option>Inne</option>
           </select>
           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>

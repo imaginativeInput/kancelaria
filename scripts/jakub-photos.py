@@ -3,8 +3,9 @@
 Source:  src/assets/team/jakub.png (cut-out with a soft edge, not part of the build). It was made
          from the studio photo src/assets/h2/jakub-pyszynski.jpg; the face and figure are unchanged.
 Output, in src/assets/team:
-    jakub.webp          the portrait in natural colours (Przykład 7 to 13)
-    jakub-noir.webp     black and white, only the green żabot and piping keep their colour (Przykład 6)
+    jakub.webp          the portrait in natural colours (Przykład 6 to 13)
+    jakub-noir.webp     black and white, only the green żabot and piping keep their colour (Przykład 6,
+                        the picture of "Jeden adwokat")
     detal-*.webp        three details of the black and white portrait, on black (Przykład 6)
 and in src/assets/h9:
     toga-maska.webp     where the small print of Przykład 9 lies: the cloth of the robe, without

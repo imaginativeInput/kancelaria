@@ -88,7 +88,7 @@ const answer = computed(() => {
 });
 
 // The sentence with the fields of law; every second piece is circled.
-const SENTENCE = ['Zajmuję się prawem ', 'rodzinnym', ', ', 'karnym', ', ', 'cywilnym', ' i\u00a0', 'spadkowym', ' oraz sprawami dotyczącymi ', 'nieruchomości', '.'];
+const SENTENCE = ['Zajmuję się prawem ', 'karnym', ', ', 'cywilnym', ', ', 'spadkowym', ' i\u00a0', 'rodzinnym', ' oraz sprawami dotyczącymi ', 'nieruchomości', '.'];
 // Two strokes of a red pen around a word, in a box of 200 x 100 that stretches with the word.
 const PEN = ['M38 14C84 1 158 3 184 26C208 52 176 88 108 96C46 102 2 82 4 50C6 22 62 4 132 9', 'M168 12C118 -1 40 4 14 30C-10 58 28 92 96 97C156 100 200 80 197 48C194 20 140 6 70 10'];
 

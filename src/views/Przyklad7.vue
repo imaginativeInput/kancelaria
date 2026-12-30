@@ -147,7 +147,7 @@ function contactThread({ w }, at) {
 
       <section id="kancelaria" class="fields pad" aria-label="Kancelaria">
         <ThreadLine :build="sentenceThread" :seconds="2.6" />
-        <h2 ref="sentence" class="sentence"><span ref="base" class="base"></span>Zajmuję się prawem <strong>rodzinnym</strong>, <strong>karnym</strong>, <strong>cywilnym</strong> i&nbsp;<strong>spadkowym</strong> oraz sprawami dotyczącymi <strong>nieruchomości</strong>.</h2>
+        <h2 ref="sentence" class="sentence"><span ref="base" class="base"></span>Zajmuję się prawem <strong>karnym</strong>, <strong>cywilnym</strong>, <strong>spadkowym</strong> i&nbsp;<strong>rodzinnym</strong> oraz sprawami dotyczącymi <strong>nieruchomości</strong>.</h2>
       </section>
 
       <section id="przebieg" class="steps pad" aria-labelledby="p7-steps">

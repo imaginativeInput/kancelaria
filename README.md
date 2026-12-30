@@ -34,7 +34,7 @@ short: a headline, then a line or two. Each uses three colours, in shares close 
 
 | | Idea | Colours | Font |
 | --- | --- | --- | --- |
-| 6 Toga | "Sprawa ma dwie strony": the page has a white and a black half and he stands on the line. The photo is black and white; only the żabot keeps its green, which also marks what can be pressed. | white, black, `#1E7460` | Mona Sans |
+| 6 Toga | "Sprawa ma dwie strony": the page has a white and a black half and he stands on the line. He is in natural colours, the pictures further down are black and white. The green of his żabot also marks what can be pressed. | white, black, `#1E7460` | Mona Sans |
 | 7 Nitka | "Po nitce do kłębka": one red thread runs from the full stop of the headline to the contact form, tangled at first, wound into a ball at the end. | `#E3EBE6`, `#17332C`, `#CF4526` | Ysabeau |
 | 8 Rozmowa | "Słucham.": the page is a conversation, and he stays opposite the reader while the questions pass. | `#35505E`, `#EEF1EC`, `#F0B45C` (text on light: `#14222A`) | Commissioner |
 | 9 Drobny druk | "Czytam drobny druk.": the pinstripes of his robe are lines of the Civil Code. A magnifying glass follows the mouse or finger and rests on a marked phrase; below, three provisions stand next to their meaning in plain Polish. | `#EFD2CB`, `#151113`, `#E9EE62` | Redaction |
@@ -159,12 +159,14 @@ distances and timing.
 ## Specjalizacje
 
 The firm's fields of law are named in one sentence of its introduction, for
-search engines: "Zajmujemy się prawem rodzinnym, karnym, cywilnym i spadkowym
-oraz sprawami dotyczącymi nieruchomości." It is in the "Kancelaria" section of
-Przykład 1, 3, 4 and 5, and at the start of "Zespół Adwokatów" in 2 and 2b.
-Przykład 6 to 10 have the same sentence in the first person ("Zajmuję się
-prawem…"). In 6 each field in it can be pressed, and one line below says what it
-covers.
+search engines: "Zajmujemy się prawem karnym, cywilnym, spadkowym i rodzinnym
+oraz sprawami dotyczącymi nieruchomości." Criminal law comes first, because it is
+his main field; family law comes last and stays for search engines. The "Rodzaj
+sprawy" list in the contact forms keeps the same order. The sentence is in the
+"Kancelaria" section of Przykład 1, 3, 4 and 5, and at the start of "Zespół
+Adwokatów" in 2 and 2b. Przykład 6 to 13 have the same sentence in the first
+person ("Zajmuję się prawem…"). In 6 each field in it can be pressed, and one
+line below says what it covers.
 There is no section, list or menu item for them, and no numbered lists
 (01, 02… or I, II…) anywhere on the site.
 

@@ -27,7 +27,7 @@ const NAV_SECTIONS = ['pytania', 'kontakt'];
 
 const TALK = [
   ['Kto poprowadzi moją sprawę?', 'Ja. Od pierwszej rozmowy do\u00a0końca.'],
-  ['W jakich sprawach Pan pomaga?', 'Zajmuję się prawem rodzinnym, karnym, cywilnym i\u00a0spadkowym oraz sprawami dotyczącymi nieruchomości.'],
+  ['W jakich sprawach Pan pomaga?', 'Zajmuję się prawem karnym, cywilnym, spadkowym i\u00a0rodzinnym oraz sprawami dotyczącymi nieruchomości.'],
   ['Co usłyszę na pierwszym spotkaniu?', 'Jaka jest sytuacja, co\u00a0można zrobić i\u00a0ile to kosztuje.'],
   ['Kiedy poznam cenę?', 'Zanim zacznę. Zapiszemy ją w\u00a0umowie.'],
   ['Kto się o\u00a0tym dowie?', 'Ode mnie nikt. Obowiązuje mnie tajemnica adwokacka.'],

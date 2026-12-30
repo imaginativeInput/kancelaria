@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
           <div ref="flight" class="flight"><LooseLetters class="flying" :text="'Słowa\nulatują.'" :seed="8" /></div>
           <div id="kancelaria" class="sheet">
             <p class="stays">Pismo zostaje.</p>
-            <p class="fields">Zajmuję się prawem rodzinnym, karnym, cywilnym i&nbsp;spadkowym oraz sprawami dotyczącymi nieruchomości.</p>
+            <p class="fields">Zajmuję się prawem karnym, cywilnym, spadkowym i&nbsp;rodzinnym oraz sprawami dotyczącymi nieruchomości.</p>
             <p class="terms">Zakres i&nbsp;cenę dostają Państwo na&nbsp;piśmie, zanim zacznę.</p>
             <div class="sign">
               <span class="dots"></span>

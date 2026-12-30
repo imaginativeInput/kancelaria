@@ -28,7 +28,7 @@ useBodyBackground(isMobile, { desktop: '#EFD2CB', mobile: '#EFD2CB' });
 const NAV_SECTIONS = ['kancelaria', 'przeklad', 'warunki', 'kontakt'];
 
 // The sentence with the fields of law; every second piece is marked.
-const SENTENCE = ['Zajmuję się prawem ', 'rodzinnym,', ' ', 'karnym,', ' ', 'cywilnym', ' i\u00a0', 'spadkowym', ' oraz sprawami dotyczącymi ', 'nieruchomości.'];
+const SENTENCE = ['Zajmuję się prawem ', 'karnym,', ' ', 'cywilnym,', ' ', 'spadkowym', ' i\u00a0', 'rodzinnym', ' oraz sprawami dotyczącymi ', 'nieruchomości.'];
 
 // Plain words, then the statute word for word (unified texts of November and December 2026);
 // (…) stands for words left out. Every second piece of `law` is marked.

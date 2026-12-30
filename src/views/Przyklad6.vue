@@ -2,10 +2,10 @@
   Przykład 6 · Toga
 
   "Sprawa ma dwie strony": the page has a white and a black half, and the advocate stands on the
-  line between them. His photo is black and white; only the żabot, the green cloth an advocate
-  wears with the robe, keeps its colour. The same green marks what can be pressed.
+  line between them, in natural colours. The pictures further down are black and white. The green
+  of the żabot, the cloth an advocate wears with the robe, marks what can be pressed.
 
-  Colours, 60 / 30 / 10: white, black, żabot green. No others.
+  Colours, 60 / 30 / 10: white, black, żabot green. No others, apart from his photo.
   One markup for all widths; only the header differs (phone or desktop).
   Pictures: scripts/jakub-photos.py. Two are not of him: the signature under "Na piśmie" and the
   seal under "W tajemnicy" (both in assets/h6) are CC0 photos, made black and white:
@@ -35,13 +35,13 @@ const SITE = BLOG_SITES.p6;
 // it covers. `after` stays on the same line as the word.
 const SENTENCE = [
   { text: 'Zajmuję się prawem ' },
-  { word: 'rodzinnym', after: ',', covers: 'Rozwód, opieka nad dziećmi, alimenty, podział majątku.' },
-  { text: ' ' },
   { word: 'karnym', after: ',', covers: 'Obrona i reprezentowanie pokrzywdzonych, od zatrzymania po wyrok.' },
   { text: ' ' },
-  { word: 'cywilnym', after: '', covers: 'Umowy, długi, odszkodowania.' },
-  { text: ' i\u00a0' },
+  { word: 'cywilnym', after: ',', covers: 'Umowy, długi, odszkodowania.' },
+  { text: ' ' },
   { word: 'spadkowym', after: '', covers: 'Testament, dział spadku, zachowek.' },
+  { text: ' i\u00a0' },
+  { word: 'rodzinnym', after: '', covers: 'Rozwód, opieka nad dziećmi, alimenty, podział majątku.' },
   { text: ' oraz sprawami dotyczącymi ' },
   { word: 'nieruchomości', after: '.', covers: 'Zakup, najem, współwłasność.' },
 ];
@@ -83,7 +83,7 @@ const unfolded = useInView(urgent, '-25%');
           <span class="say-a wide">Sprawa <br />ma dwie <br />strony.</span>
           <span class="say-b wide">Stoję <br />po Państwa <br />stronie.</span>
         </p>
-        <div class="stage"><img class="portrait" src="../assets/team/jakub-noir.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
+        <div class="stage"><img class="portrait" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
         <div class="who">
           <h1>Kancelaria&nbsp;Adwokacka Piaseczno</h1>
           <p>Pomagam osobom prywatnym i&nbsp;małym firmom. W&nbsp;kancelarii lub online.</p>

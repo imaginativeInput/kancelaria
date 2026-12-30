@@ -84,7 +84,7 @@ const ROOMS = [
 
       <section id="kancelaria" class="about" aria-label="Kancelaria">
         <p class="slogan slogan--still">Bywa więcej niż&nbsp;jedno.</p>
-        <p class="sentence">Zajmuję się prawem rodzinnym, karnym, cywilnym i&nbsp;spadkowym oraz sprawami dotyczącymi nieruchomości.</p>
+        <p class="sentence">Zajmuję się prawem karnym, cywilnym, spadkowym i&nbsp;rodzinnym oraz sprawami dotyczącymi nieruchomości.</p>
       </section>
 
       <section id="wyjscia" class="exits" aria-labelledby="p12-exits">
