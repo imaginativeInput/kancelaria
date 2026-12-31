@@ -14,6 +14,7 @@
 -->
 <script setup>
 import '../assets/h8/fonts/fonts.css';
+import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import { SiteNavDesktop, SiteNavMobile } from '../components/nav';
 import { ADDRESS, CTA, EMAIL, PHONE } from '../components/nav/content';
@@ -22,8 +23,8 @@ import { useIsMobile } from '../composables/useIsMobile';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#35505E', mobile: '#35505E' });
-// Sections the menu links to: ids of <section>s on this page (see components/nav/content.js).
-const NAV_SECTIONS = ['pytania', 'kontakt'];
+// The menu lists the sections of this page named in components/blog/sites.js, and the blog.
+const SITE = BLOG_SITES.p8;
 
 const TALK = [
   ['Kto poprowadzi moją sprawę?', 'Ja. Od pierwszej rozmowy do\u00a0końca.'],
@@ -39,8 +40,8 @@ const TALK = [
 <template>
   <div class="p8">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p8" :sections="NAV_SECTIONS" />
-      <SiteNavDesktop v-else theme="p8" :sections="NAV_SECTIONS" />
+      <SiteNavMobile v-if="isMobile" theme="p8" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavDesktop v-else theme="p8" :sections="SITE.sections" :blog="SITE.blog" />
     </div>
 
     <main>

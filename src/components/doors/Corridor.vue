@@ -1,6 +1,6 @@
 <!--
   Rooms one behind the other, each a flat wall with a doorway through which the next is seen.
-  Scrolling walks through them and out into the open, which is the default slot (Przykład 12).
+  Scrolling walks through them and out into the open, which is the default slot (Przykład 10).
 
   `rooms`: { text, wall, floor, ink, shine }, the last four being colours; `shine` is the light on
   the floor, which the last room does without. The page places the doorway with --l, --r, --t, --b

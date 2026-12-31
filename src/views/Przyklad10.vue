@@ -1,5 +1,5 @@
 <!--
-  Przykład 12 · Wyjście
+  Przykład 10 · Wyjście
 
   "Szukam wyjścia." A dark room; he stands in the doorway and the door behind him opens onto the
   sky. Scrolling walks through it, and the light wipes the slogan into "Bywa więcej niż jedno."
@@ -14,8 +14,8 @@
 -->
 <script setup>
 import { ref } from 'vue';
-import '../assets/h12/fonts/fonts.css';
-import sky from '../assets/h12/chmury.webp';
+import '../assets/h10/fonts/fonts.css';
+import sky from '../assets/h10/chmury.webp';
 import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import AjarDoor from '../components/doors/AjarDoor.vue';
@@ -30,7 +30,7 @@ import { useIsMobile } from '../composables/useIsMobile';
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#C6DFEC', mobile: '#C6DFEC' });
 // The menu lists the sections of this page named in components/blog/sites.js, and the blog.
-const SITE = BLOG_SITES.p12;
+const SITE = BLOG_SITES.p10;
 
 // What the law leaves open. Checked against the unified texts of the codes of November and
 // December 2026: art. 367 § 1 k.p.c. and art. 444 § 1 k.p.k.; art. 246 § 1 k.p.k.; art. 505 k.p.c.
@@ -52,10 +52,10 @@ const ROOMS = [
 </script>
 
 <template>
-  <div class="p12" :style="{ '--clouds': `url(${sky})` }">
+  <div class="p10" :style="{ '--clouds': `url(${sky})` }">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p12" :sections="SITE.sections" :blog="SITE.blog" />
-      <SiteNavDesktop v-else theme="p12" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavMobile v-if="isMobile" theme="p10" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavDesktop v-else theme="p10" :sections="SITE.sections" :blog="SITE.blog" />
     </div>
 
     <main>
@@ -87,8 +87,8 @@ const ROOMS = [
         <p class="sentence">Zajmuję się prawem karnym, cywilnym, spadkowym i&nbsp;rodzinnym oraz sprawami dotyczącymi nieruchomości.</p>
       </section>
 
-      <section id="wyjscia" class="exits" aria-labelledby="p12-exits">
-        <h2 id="p12-exits" class="h2">Prawo zostawia uchylone&nbsp;drzwi. Po&nbsp;terminie się&nbsp;zamykają.</h2>
+      <section id="wyjscia" class="exits" aria-labelledby="p10-exits">
+        <h2 id="p10-exits" class="h2">Prawo zostawia uchylone&nbsp;drzwi. Po&nbsp;terminie się&nbsp;zamykają.</h2>
         <div ref="doors" class="doors">
           <AjarDoor v-for="(door, i) in DOORS" :key="door.name" v-bind="door" :shut="!seen" :open="seen && opened[i]" :style="{ '--n': i }" @update:open="opened[i] = $event" />
         </div>
@@ -103,17 +103,17 @@ const ROOMS = [
         </Corridor>
       </section>
 
-      <section class="urgent" aria-labelledby="p12-urgent">
-        <h2 id="p12-urgent">Proszę nie&nbsp;pukać. <br />Proszę dzwonić.</h2>
+      <section class="urgent" aria-labelledby="p10-urgent">
+        <h2 id="p10-urgent">Proszę nie&nbsp;pukać. <br />Proszę dzwonić.</h2>
         <div>
           <p>Po zatrzymaniu lub tuż przed terminem liczy się każda godzina.</p>
           <p class="number"><a :href="PHONE.href">{{ PHONE.label }}</a></p>
         </div>
       </section>
 
-      <section id="kontakt" class="contact" aria-labelledby="p12-contact">
+      <section id="kontakt" class="contact" aria-labelledby="p10-contact">
         <div class="contact-info">
-          <h2 id="p12-contact" class="h2">Lokal 117. Proszę wejść.</h2>
+          <h2 id="p10-contact" class="h2">Lokal 117. Proszę wejść.</h2>
           <p class="promise">Odpowiadam w&nbsp;ciągu dwóch dni roboczych.</p>
           <address>
             <p><a class="big" :href="PHONE.href">{{ PHONE.label }}</a></p>
@@ -130,7 +130,7 @@ const ROOMS = [
 </template>
 
 <style scoped>
-.p12 {
+.p10 {
   --sky: #c6dfec;
   --umber: #2b1a12;
   --orange: #de6b2f;
@@ -146,20 +146,20 @@ const ROOMS = [
   font-size: 18px;
   line-height: 1.5;
 }
-.p12 *,
-.p12 *::before {
+.p10 *,
+.p10 *::before {
   box-sizing: border-box;
 }
 /* resets without weight, so that any class below outranks them */
-:where(.p12 :is(h1, h2, p, address)) {
+:where(.p10 :is(h1, h2, p, address)) {
   margin: 0;
   font-style: normal;
   font-weight: 400;
 }
-:where(.p12 a) {
+:where(.p10 a) {
   color: inherit;
 }
-.p12 :focus-visible {
+.p10 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
 }
@@ -544,7 +544,7 @@ const ROOMS = [
 
 /* ── Phones ── */
 @media (max-width: 767.98px) {
-  .p12 {
+  .p10 {
     --m: 20px;
     font-size: 17px;
   }

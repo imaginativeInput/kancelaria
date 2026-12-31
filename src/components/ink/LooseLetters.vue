@@ -9,6 +9,7 @@ import { random } from './ink';
 const props = defineProps({
   text: { type: String, required: true }, // lines divided by \n
   gather: Boolean,
+  tag: { type: String, default: 'p' },
   seed: { type: Number, default: 5 },
 });
 
@@ -28,10 +29,10 @@ const lines = props.text.split('\n').map((words) =>
 </script>
 
 <template>
-  <p class="loose" :class="{ 'loose--gather': gather }">
+  <component :is="tag" class="loose" :class="{ 'loose--gather': gather }">
     <span class="whole">{{ text.replace('\n', ' ') }}</span>
     <span v-for="(letters, i) in lines" :key="i" class="line" aria-hidden="true"><span v-for="({ letter, style }, j) in letters" :key="j" class="letter" :style="style">{{ letter }}</span></span>
-  </p>
+  </component>
 </template>
 
 <style scoped>

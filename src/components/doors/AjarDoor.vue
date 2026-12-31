@@ -1,6 +1,6 @@
 <!--
   A door that stands ajar and opens when it is pointed at, tapped or reached with the keyboard.
-  On its leaf: the trouble. Behind it: the way out (Przykład 12).
+  On its leaf: the trouble. Behind it: the way out (Przykład 10).
 -->
 <script setup>
 import { ref, useId } from 'vue';

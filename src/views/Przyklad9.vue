@@ -1,5 +1,5 @@
 <!--
-  Przykład 11 · Słowo
+  Przykład 9 · Słowo
 
   "Dałem słowo." A lawyer works with words, and the page follows them. The slogan gathers from loose
   letters; he stands where a form asks for a legible signature. Then the oath he took, word for word
@@ -15,7 +15,8 @@
 -->
 <script setup>
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue';
-import '../assets/h11/fonts/fonts.css';
+import '../assets/h9/fonts/fonts.css';
+import { BLOG_SITES } from '../components/blog/sites';
 import ContactForm from '../components/contact/ContactForm.vue';
 import BrushEdge from '../components/ink/BrushEdge.vue';
 import InkDrawing from '../components/ink/InkDrawing.vue';
@@ -29,9 +30,10 @@ import { useIsMobile } from '../composables/useIsMobile';
 
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#F6F7F6', mobile: '#F6F7F6' });
-// What the menu links to: ids on this page (see components/nav/content.js). "Kancelaria" is the
-// sheet of paper, because the section round it opens with an empty line of flying letters.
-const NAV_SECTIONS = ['slubowanie', 'kancelaria', 'kontakt'];
+// The menu lists the sections of this page named in components/blog/sites.js, and the blog.
+// "Kancelaria" is the sheet of paper, because the section round it opens with an empty line of
+// flying letters.
+const SITE = BLOG_SITES.p9;
 
 // The oath of art. 5 of Prawo o adwokaturze, word for word (text of 19 October 2026), cut into
 // clauses: [before, marked, after]. The notes say what the marked words mean for a client.
@@ -95,10 +97,10 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="p11">
+  <div class="p9">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p11" :sections="NAV_SECTIONS" />
-      <SiteNavDesktop v-else theme="p11" :sections="NAV_SECTIONS" />
+      <SiteNavMobile v-if="isMobile" theme="p9" :sections="SITE.sections" :blog="SITE.blog" />
+      <SiteNavDesktop v-else theme="p9" :sections="SITE.sections" :blog="SITE.blog" />
     </div>
 
     <main>
@@ -122,8 +124,8 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section id="slubowanie" class="oath" aria-labelledby="p11-oath">
-        <h2 id="p11-oath" class="h2">Dotrzymuję go co&nbsp;do&nbsp;słowa.</h2>
+      <section id="slubowanie" class="oath" aria-labelledby="p9-oath">
+        <h2 id="p9-oath" class="h2">Dotrzymuję go co&nbsp;do&nbsp;słowa.</h2>
         <div class="clauses">
           <div v-for="({ words: [before, marked, after], kind, note }, i) in OATH" :key="i" ref="clauses" class="clause" :class="{ 'clause--read': read[i] }" :data-i="i">
             <p class="law">{{ before }}<span v-if="marked" ref="words" class="marked" :class="`marked--${kind}`">{{ marked }}</span>{{ after }}</p>
@@ -151,8 +153,8 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section class="urgent" aria-labelledby="p11-urgent">
-        <h2 id="p11-urgent">Po zatrzymaniu wystarczy jedno&nbsp;słowo.</h2>
+      <section class="urgent" aria-labelledby="p9-urgent">
+        <h2 id="p9-urgent">Po zatrzymaniu wystarczy jedno&nbsp;słowo.</h2>
         <p class="one">„Adwokat.”</p>
         <div class="urgent-foot">
           <p>Na żądanie zatrzymanego trzeba niezwłocznie umożliwić mu kontakt z&nbsp;adwokatem (art.&nbsp;245 §&nbsp;1&nbsp;k.p.k.).</p>
@@ -160,9 +162,9 @@ onBeforeUnmount(() => {
         </div>
       </section>
 
-      <section id="kontakt" class="contact" aria-labelledby="p11-contact">
+      <section id="kontakt" class="contact" aria-labelledby="p9-contact">
         <div class="contact-info">
-          <h2 id="p11-contact" class="h2">Teraz Państwa słowo<span ref="caret" class="caret" :class="{ 'caret--on': asked }" aria-hidden="true"></span></h2>
+          <h2 id="p9-contact" class="h2">Teraz Państwa słowo<span ref="caret" class="caret" :class="{ 'caret--on': asked }" aria-hidden="true"></span></h2>
           <p class="promise">Odpowiadam w&nbsp;ciągu dwóch dni roboczych.</p>
           <address>
             <p><a class="big" :href="PHONE.href">{{ PHONE.label }}</a></p>
@@ -182,7 +184,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.p11 {
+.p9 {
   --paper: #f6f7f6;
   --ink: #14163a;
   --pen: #2b3fd0;
@@ -198,24 +200,24 @@ onBeforeUnmount(() => {
   font-variant-numeric: lining-nums;
   line-height: 1.55;
 }
-.p11 *,
-.p11 *::before {
+.p9 *,
+.p9 *::before {
   box-sizing: border-box;
 }
 /* resets without weight, so that any class below outranks them */
-:where(.p11 :is(h1, h2, p, address)) {
+:where(.p9 :is(h1, h2, p, address)) {
   margin: 0;
   font-style: normal;
   font-weight: 400;
 }
-:where(.p11 a) {
+:where(.p9 a) {
   color: inherit;
 }
-.p11 ::selection {
+.p9 ::selection {
   background: var(--pen);
   color: #fff;
 }
-.p11 :focus-visible {
+.p9 :focus-visible {
   outline: 3px solid var(--pen);
   outline-offset: 4px;
 }
@@ -509,9 +511,9 @@ onBeforeUnmount(() => {
   vertical-align: -0.12em;
 }
 .caret--on {
-  animation: p11-blink 1.1s steps(1) 4;
+  animation: p9-blink 1.1s steps(1) 4;
 }
-@keyframes p11-blink {
+@keyframes p9-blink {
   50% {
     opacity: 0;
   }
@@ -617,7 +619,7 @@ onBeforeUnmount(() => {
 
 /* ── Phones ── */
 @media (max-width: 767.98px) {
-  .p11 {
+  .p9 {
     --m: 20px;
     font-size: 17px;
   }

@@ -1,6 +1,6 @@
-"""Draws the clouds of Przykład 12: fair-weather clouds out of noise, no photo.
+"""Draws the clouds of Przykład 10: fair-weather clouds out of noise, no photo.
 
-Output:  src/assets/h12/chmury.webp, white with transparency, 1600x900 px. The picture joins up from
+Output:  src/assets/h10/chmury.webp, white with transparency, 1600x900 px. The picture joins up from
          left to right, so the page may repeat and shift it; at the top and bottom it fades out.
 
 Run from the project folder; another seed gives another sky:
@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageFilter
 
-OUT = Path(__file__).resolve().parent.parent / 'src' / 'assets' / 'h12' / 'chmury.webp'
+OUT = Path(__file__).resolve().parent.parent / 'src' / 'assets' / 'h10' / 'chmury.webp'
 W, H = 1600, 900
 SEED = 5
 

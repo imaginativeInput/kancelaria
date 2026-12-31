@@ -1,5 +1,5 @@
 <!--
-  Przykład 12 · Wyjście: the blog, "Od progu" (/przyklad-12/blog, and /przyklad-12/blog/<slug> for
+  Przykład 10 · Wyjście: the blog, "Od progu" (/przyklad-10/blog, and /przyklad-10/blog/<slug> for
   one post). "Od progu" is said of what one does right from the start.
 
   The doors of the main page, numbered like the doors of flats, but with the time one has: every
@@ -9,8 +9,8 @@
 <script setup>
 import { computed } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
-import '../assets/h12/fonts/fonts.css';
-import sky from '../assets/h12/chmury.webp';
+import '../assets/h10/fonts/fonts.css';
+import sky from '../assets/h10/chmury.webp';
 import PostBody from '../components/blog/PostBody.vue';
 import { DISCLAIMER, POSTS, findPost, formatDate } from '../components/blog/posts';
 import { BLOG_SITES } from '../components/blog/sites';
@@ -19,7 +19,7 @@ import { CTA, PHONE } from '../components/nav/content';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { useIsMobile } from '../composables/useIsMobile';
 
-const SITE = BLOG_SITES.p12;
+const SITE = BLOG_SITES.p10;
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#C6DFEC', mobile: '#C6DFEC' });
 
@@ -33,8 +33,8 @@ const contact = { path: SITE.home, hash: CTA.href };
 <template>
   <div class="b12" :style="{ '--clouds': `url(${sky})` }">
     <div class="top">
-      <SiteNavMobile v-if="isMobile" theme="p12" :sections="SITE.sections" :blog="SITE.blog" :home="SITE.home" />
-      <SiteNavDesktop v-else theme="p12" :sections="SITE.sections" :blog="SITE.blog" :home="SITE.home" />
+      <SiteNavMobile v-if="isMobile" theme="p10" :sections="SITE.sections" :blog="SITE.blog" :home="SITE.home" />
+      <SiteNavDesktop v-else theme="p10" :sections="SITE.sections" :blog="SITE.blog" :home="SITE.home" />
     </div>
 
     <main>

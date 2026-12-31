@@ -1,5 +1,5 @@
 /*
-  Pen and brush for Przykład 11. A line is a list of points [x, y]; stroke() gives it the outline
+  Pen and brush for Przykład 9. A line is a list of points [x, y]; stroke() gives it the outline
   of a pen stroke that swells, thins out and trembles a little. Everything random comes from a
   seed, so a drawing looks the same on every visit.
 */

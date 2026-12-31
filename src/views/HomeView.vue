@@ -10,10 +10,10 @@
           <RouterLink v-for="{ n, name, colors, photo } in posters" :key="n" :to="`/przyklad-${n}`" class="home__poster">
             <span class="home__scene" :class="`home__scene--${n}`">
               <ThreadLine v-if="n === '7'" :build="thread" :seconds="2.4" />
-              <span v-if="n === '11'" class="home__letters" aria-hidden="true"><span v-for="(letter, i) in 'słowo'" :key="i">{{ letter }}</span></span>
-              <span v-if="n === '12'" class="home__door" :style="{ '--clouds': `url(${clouds})` }"></span>
+              <span v-if="n === '9'" class="home__letters" aria-hidden="true"><span v-for="(letter, i) in 'słowo'" :key="i">{{ letter }}</span></span>
+              <span v-if="n === '10'" class="home__door" :style="{ '--clouds': `url(${clouds})` }"></span>
               <img class="home__figure" :src="photo" width="1110" height="1898" alt="" />
-              <span v-if="n === '11'" class="home__sign"><InkDrawing name="cross" /></span>
+              <span v-if="n === '9'" class="home__sign"><InkDrawing name="cross" /></span>
             </span>
             <!-- the colours of the design, in the proportions it uses them: 60, 30, 10 -->
             <span class="home__colors" aria-hidden="true"><span v-for="color in colors" :key="color" :style="{ background: color }"></span></span>
@@ -34,8 +34,8 @@
 </template>
 
 <script setup>
-import '../assets/h11/fonts/fonts.css';
-import clouds from '../assets/h12/chmury.webp';
+import '../assets/h9/fonts/fonts.css';
+import clouds from '../assets/h10/chmury.webp';
 import jakubNoir from '../assets/team/jakub-noir-smooth.webp';
 import jakub from '../assets/team/jakub-smooth.webp';
 import InkDrawing from '../components/ink/InkDrawing.vue';
@@ -49,8 +49,8 @@ const POSTERS = {
   '6b': { photo: jakub, colors: ['#FFFFFF', '#000000', '#1E7460'] },
   7: { photo: jakub, colors: ['#E3EBE6', '#17332C', '#CF4526'] },
   8: { photo: jakub, colors: ['#35505E', '#EEF1EC', '#F0B45C'] },
-  11: { photo: jakub, colors: ['#F6F7F6', '#14163A', '#2B3FD0'] },
-  12: { photo: jakub, colors: ['#C6DFEC', '#2B1A12', '#DE6B2F'] },
+  9: { photo: jakub, colors: ['#F6F7F6', '#14163A', '#2B3FD0'] },
+  10: { photo: jakub, colors: ['#C6DFEC', '#2B1A12', '#DE6B2F'] },
 };
 const posters = examples.filter((ex) => POSTERS[ex.n]).map((ex) => ({ ...ex, ...POSTERS[ex.n] }));
 const earlier = examples.filter((ex) => !POSTERS[ex.n]);
@@ -163,7 +163,7 @@ function thread({ w, h }) {
   background: radial-gradient(circle at 30% 60%, #F0B45C 0 calc(34% - 0.5px), transparent 34%) #35505E;
 }
 
-.home__scene--11 {
+.home__scene--9 {
   background: #F6F7F6;
 }
 
@@ -203,7 +203,7 @@ function thread({ w, h }) {
   width: 10cqw;
 }
 
-.home__scene--12 {
+.home__scene--10 {
   background: linear-gradient(#2B1A12 86%, #1D100A 86%);
 }
 

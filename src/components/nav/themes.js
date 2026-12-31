@@ -341,8 +341,8 @@ export const NAV_THEMES = {
     },
   },
 
-  // Przykład 11 · Słowo
-  p11: {
+  // Przykład 9 · Słowo
+  p9: {
     desktop: 'bar',
     mobile: 'bar',
     sub: KANCELARIA,
@@ -372,8 +372,8 @@ export const NAV_THEMES = {
     },
   },
 
-  // Przykład 12 · Wyjście. The header stands in the dark room.
-  p12: {
+  // Przykład 10 · Wyjście. The header stands in the dark room.
+  p10: {
     desktop: 'bar',
     mobile: 'bar',
     sub: KANCELARIA,

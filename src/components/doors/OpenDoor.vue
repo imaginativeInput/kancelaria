@@ -1,5 +1,5 @@
 <!--
-  The opening of Przykład 12: a dark room and a door that opens when the page does. With the
+  The opening of Przykład 10: a dark room and a door that opens when the page does. With the
   scroll one walks through it: the doorway grows until its light has filled the screen.
 
   Two texts lie one over the other. What is in the slot `dark` belongs to the room; what is in the

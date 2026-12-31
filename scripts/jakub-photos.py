@@ -1,10 +1,10 @@
-"""Makes the pictures of Przykład 6 to 12 from one portrait of Jakub Pyszyński.
+"""Makes the pictures of Przykład 6 to 10 from one portrait of Jakub Pyszyński.
 
 Source:  src/assets/team/jakub.png (cut-out with a soft edge, not part of the build). It was made
          from the studio photo src/assets/h2/jakub-pyszynski.jpg; the face and figure are unchanged.
 Output, in src/assets/team:
     jakub-smooth.webp       the portrait in natural colours, with a clean edge around the head
-                            (Przykład 6b to 12 and the list of examples)
+                            (Przykład 6b to 10 and the list of examples)
     jakub-noir-smooth.webp  the same in black and white, only the green żabot and piping keep their
                             colour (Przykład 6)
     jakub.webp, jakub-noir.webp
