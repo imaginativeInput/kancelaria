@@ -248,7 +248,7 @@ export const NAV_THEMES = {
     },
   },
 
-  // Przykład 6 · Toga. The header lies across the white and the black half of the page. It is
+  // Przykład 6 and 6b · Toga. The header lies across the white and the black half of the page. It is
   // written in white and blended with `difference` (Przyklad6.vue), so it turns black on white.
   p6: {
     desktop: 'halves',

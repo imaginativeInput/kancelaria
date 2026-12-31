@@ -2,11 +2,12 @@
   Przykład 6 · Toga
 
   "Sprawa ma dwie strony": the page has a white and a black half, and the advocate stands on the
-  line between them, in natural colours. The pictures further down are black and white. The green
-  of the żabot, the cloth an advocate wears with the robe, marks what can be pressed.
+  line between them. The photos are black and white; only the żabot, the green cloth an advocate
+  wears with the robe, keeps its colour. The same green marks what can be pressed.
 
-  Colours, 60 / 30 / 10: white, black, żabot green. No others, apart from his photo.
+  Colours, 60 / 30 / 10: white, black, żabot green. No others.
   One markup for all widths; only the header differs (phone or desktop).
+  Przykład 6b (Przyklad6b.vue) is this page with other `photos`, in natural colours.
   Pictures: scripts/jakub-photos.py. Two are not of him: the signature under "Na piśmie" and the
   seal under "W tajemnicy" (both in assets/h6) are CC0 photos, made black and white:
   https://www.rawpixel.com/image/5940901 and https://www.rawpixel.com/image/8717910
@@ -26,10 +27,15 @@ import seal from '../assets/h6/w-tajemnicy.webp';
 import portrait from '../assets/team/jakub-noir-smooth.webp';
 import detailWatch from '../assets/team/detal-zegarek.webp';
 
+const { site, photos } = defineProps({
+  site: { type: String, default: 'p6' }, // key of BLOG_SITES
+  photos: { type: Object, default: () => ({ portrait, paper, detailWatch, seal }) },
+});
+
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#FFFFFF', mobile: '#FFFFFF' });
 // The menu lists the sections of this page named in components/blog/sites.js, and the blog.
-const SITE = BLOG_SITES.p6;
+const SITE = BLOG_SITES[site];
 
 // One sentence names the fields of law. Each field can be pressed; the line below then says what
 // it covers. `after` stays on the same line as the word.
@@ -48,10 +54,10 @@ const SENTENCE = [
 const chosen = shallowRef(SENTENCE[1]);
 
 const RULES = [
-  { title: 'Jeden adwokat.', text: 'Od początku do końca rozmawiają Państwo ze mną.', img: portrait, face: true },
-  { title: 'Na piśmie.', text: 'Zakres i wynagrodzenie ustalamy, zanim zacznę.', img: paper },
-  { title: 'Dwa dni.', text: 'Odpowiadam najpóźniej po dwóch dniach roboczych.', img: detailWatch },
-  { title: 'W tajemnicy.', text: 'Obowiązuje mnie tajemnica adwokacka.', img: seal },
+  { title: 'Jeden adwokat.', text: 'Od początku do końca rozmawiają Państwo ze mną.', img: photos.portrait, face: true },
+  { title: 'Na piśmie.', text: 'Zakres i wynagrodzenie ustalamy, zanim zacznę.', img: photos.paper },
+  { title: 'Dwa dni.', text: 'Odpowiadam najpóźniej po dwóch dniach roboczych.', img: photos.detailWatch },
+  { title: 'W tajemnicy.', text: 'Obowiązuje mnie tajemnica adwokacka.', img: photos.seal },
 ];
 
 // Folds of the żabot: from wide to narrow, fanning out downwards. x in % of the picture.
@@ -83,7 +89,7 @@ const unfolded = useInView(urgent, '-25%');
           <span class="say-a wide">Sprawa <br />ma dwie <br />strony.</span>
           <span class="say-b wide">Stoję <br />po Państwa <br />stronie.</span>
         </p>
-        <div class="stage"><img class="portrait" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
+        <div class="stage"><img class="portrait" :src="photos.portrait" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
         <div class="who">
           <h1>Kancelaria&nbsp;Adwokacka Piaseczno</h1>
           <p>Pomagam osobom prywatnym i&nbsp;małym firmom. W&nbsp;kancelarii lub online.</p>
@@ -361,7 +367,7 @@ const unfolded = useInView(urgent, '-25%');
   }
 }
 
-/* ── Rules: one black and white picture each ── */
+/* ── Rules: one picture each ── */
 .rules {
   padding-bottom: clamp(96px, 11vw, 168px);
 }

@@ -5,7 +5,7 @@
   The two halves of the main page go on down the blog. In the list every post lies across them:
   the case on the white half, the time one has on the black one. In a post the text is read on
   white, and the black half keeps the time limit in sight. Green marks what can be pressed.
-  The posts: components/blog/posts.js.
+  The posts: components/blog/posts.js. Przykład 6b has the same blog (Przyklad6bBlog.vue).
 -->
 <script setup>
 import '../assets/h6/fonts/fonts.css';
@@ -19,7 +19,8 @@ import { CTA, PHONE } from '../components/nav/content';
 import { useBodyBackground } from '../composables/useBodyBackground';
 import { useIsMobile } from '../composables/useIsMobile';
 
-const SITE = BLOG_SITES.p6;
+const { site } = defineProps({ site: { type: String, default: 'p6' } }); // key of BLOG_SITES
+const SITE = BLOG_SITES[site];
 const isMobile = useIsMobile();
 useBodyBackground(isMobile, { desktop: '#FFFFFF', mobile: '#FFFFFF' });
 

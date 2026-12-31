@@ -10,6 +10,7 @@ export const examples = [
   { n: '4', name: 'Temida', component: () => import('./views/Przyklad4.vue') },
   { n: '5', name: 'Sygnet', component: () => import('./views/Przyklad5.vue') },
   { n: '6', name: 'Toga', component: () => import('./views/Przyklad6.vue'), blog: () => import('./views/Przyklad6Blog.vue') },
+  { n: '6b', name: 'Toga · w kolorze', component: () => import('./views/Przyklad6b.vue'), blog: () => import('./views/Przyklad6bBlog.vue') },
   { n: '7', name: 'Nitka', component: () => import('./views/Przyklad7.vue'), blog: () => import('./views/Przyklad7Blog.vue') },
   { n: '8', name: 'Rozmowa', component: () => import('./views/Przyklad8.vue') },
   { n: '9', name: 'Drobny druk', component: () => import('./views/Przyklad9.vue') },

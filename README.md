@@ -14,7 +14,7 @@ npm run preview   # serve the build
 
 | Path           | Page                                  |
 | -------------- | ------------------------------------- |
-| `/`            | List of the examples: 6–10 as posters, 1–5 (incl. 2b) as buttons |
+| `/`            | List of the examples: 6–13 (incl. 6b) as posters, 1–5 (incl. 2b) as buttons |
 | `/przyklad-1`  | H1 · Kolumnada                                  |
 | `/przyklad-2`  | H2 · Biblioteka                                 |
 | `/przyklad-2b` | H2b · Biblioteka (czerń, zieleń, niebieski)     |
@@ -22,6 +22,7 @@ npm run preview   # serve the build
 | `/przyklad-4`  | H4 · Temida                                     |
 | `/przyklad-5`  | H5 · Sygnet                                     |
 | `/przyklad-6`  | H6 · Toga                                       |
+| `/przyklad-6b` | H6b · Toga (zdjęcia w kolorze)                  |
 | `/przyklad-7`  | H7 · Nitka                                      |
 | `/przyklad-8`  | H8 · Rozmowa                                    |
 | `/przyklad-9`  | H9 · Drobny druk                                |
@@ -34,11 +35,14 @@ short: a headline, then a line or two. Each uses three colours, in shares close 
 
 | | Idea | Colours | Font |
 | --- | --- | --- | --- |
-| 6 Toga | "Sprawa ma dwie strony": the page has a white and a black half and he stands on the line. He is in natural colours, the pictures further down are black and white. The green of his żabot also marks what can be pressed. | white, black, `#1E7460` | Mona Sans |
+| 6 Toga | "Sprawa ma dwie strony": the page has a white and a black half and he stands on the line. The photos are black and white; only the żabot keeps its green, which also marks what can be pressed. | white, black, `#1E7460` | Mona Sans |
 | 7 Nitka | "Po nitce do kłębka": one red thread runs from the full stop of the headline to the contact form, tangled at first, wound into a ball at the end. | `#E3EBE6`, `#17332C`, `#CF4526` | Ysabeau |
 | 8 Rozmowa | "Słucham.": the page is a conversation, and he stays opposite the reader while the questions pass. | `#35505E`, `#EEF1EC`, `#F0B45C` (text on light: `#14222A`) | Commissioner |
 | 9 Drobny druk | "Czytam drobny druk.": the pinstripes of his robe are lines of the Civil Code. A magnifying glass follows the mouse or finger and rests on a marked phrase; below, three provisions stand next to their meaning in plain Polish. | `#EFD2CB`, `#151113`, `#E9EE62` | Redaction |
 | 10 Kalendarz | "Prawo liczy dni.": he stands in front of a tear-off calendar that shows today. Pick the letter you got, and the sheets fall down to the last day of the deadline. On Sundays and holidays the sheet is red. | `#F1D795`, `#17110D`, `#B5261A` | Besley |
+
+Przykład 6b is Przykład 6 with every photo in natural colours. `Przyklad6b.vue` only hands other
+`photos` to `Przyklad6.vue`, so a change to the text or layout of 6 shows in both.
 
 Texts are at the top of each view (`SENTENCE`, `RULES`, `STEPS`, `TALK`, `PLAIN`, `LETTERS`) or in its
 template.
@@ -82,17 +86,18 @@ For a payment order the page counts two weeks, the term in "postępowanie upomin
 
 ## Blog
 
-Przykład 6, 7 and 12 have a blog: a list of posts, and each post on its own address. The menu of
+Przykład 6, 6b, 7 and 12 have a blog: a list of posts, and each post on its own address. The menu of
 these pages has the item "Blog"; on the blog the other items lead back to the main page.
 
 | Path | Page | View |
 | --- | --- | --- |
 | `/przyklad-6/blog`, `/przyklad-6/blog/<slug>` | "Z drugiej strony": every post lies across the white and the black half | `Przyklad6Blog.vue` |
+| `/przyklad-6b/blog`, `/przyklad-6b/blog/<slug>` | the blog of Przykład 6, with links back to 6b | `Przyklad6bBlog.vue` |
 | `/przyklad-7/blog`, `/przyklad-7/blog/<slug>` | "Wątki": the thread ties a loop round each time limit and ends in the ball | `Przyklad7Blog.vue` |
 | `/przyklad-12/blog`, `/przyklad-12/blog/<slug>` | "Od progu": every post is a door with the time one has written on it | `Przyklad12Blog.vue` |
 
-The posts are in `src/components/blog/posts.js`, the same for all three; a new one needs only a new
-entry there. An address of a post that does not exist leads to the list. **The three posts are
+The posts are in `src/components/blog/posts.js`, the same for all of them; a new one needs only a
+new entry there. An address of a post that does not exist leads to the list. **The three posts are
 samples.** Before a blog goes live, the advocate has to check or replace them; `law` in each names
 the provisions to check against.
 
@@ -133,11 +138,12 @@ python3 scripts/team-photos.py   # needs Pillow: python3 -m pip install Pillow
 
 Przykład 6 to 13 use another cut-out of the same photo, with a softer edge, and
 pictures made from it: the figure in colour, in black and white with a green żabot, three
-details, a mask of the cloth of the robe, which keeps the print of Przykład 9 off the collar, the
-żabot and the hands, and the tones for the engraving of Przykład 13. The pages show the figure with
-a clean edge around the head (`jakub-smooth.webp`, `jakub-noir-smooth.webp`). `jakub.webp` and
-`jakub-noir.webp` have the edge as it was first cut; they are kept, but no page uses them. The
-source is `src/assets/team/jakub.png`. After replacing it, or changing the green of Przykład 6, run:
+details (the watch also in colour, for 6b), a mask of the cloth of the robe, which keeps the
+print of Przykład 9 off the collar, the żabot and the hands, and the tones for the engraving of
+Przykład 13. The pages show the figure with a clean edge around the head (`jakub-smooth.webp`,
+`jakub-noir-smooth.webp`). `jakub.webp` and `jakub-noir.webp` have the edge as it was first cut;
+they are kept, but no page uses them. The source is `src/assets/team/jakub.png`. After replacing
+it, or changing the green of Przykład 6, run:
 
 ```bash
 python3 scripts/jakub-photos.py   # needs Pillow and numpy
@@ -167,7 +173,7 @@ his main field; family law comes last and stays for search engines. The "Rodzaj
 sprawy" list in the contact forms keeps the same order. The sentence is in the
 "Kancelaria" section of Przykład 1, 3, 4 and 5, and at the start of "Zespół
 Adwokatów" in 2 and 2b. Przykład 6 to 13 have the same sentence in the first
-person ("Zajmuję się prawem…"). In 6 each field in it can be pressed, and one
+person ("Zajmuję się prawem…"). In 6 and 6b each field in it can be pressed, and one
 line below says what it covers.
 There is no section, list or menu item for them, and no numbered lists
 (01, 02… or I, II…) anywhere on the site.
@@ -206,9 +212,9 @@ A page uses it like this:
 
 | Item | Section id | Examples that have it |
 | ---- | ---------- | --------------------- |
-| Kancelaria | `kancelaria` | 1, 3, 4, 5, 6, 7, 9, 10 |
+| Kancelaria | `kancelaria` | 1, 3, 4, 5, 6, 6b, 7, 9, 10 |
 | Zespół | `zespol` | 1 to 5 |
-| Zasady | `zasady` | 6 |
+| Zasady | `zasady` | 6, 6b |
 | Jak pracuję | `przebieg` | 7, 10 |
 | Adwokat | `adwokat` | 7 |
 | Pytania | `pytania` | 8 |

@@ -4,6 +4,7 @@
 */
 export const BLOG_SITES = {
   p6: { home: '/przyklad-6', blog: '/przyklad-6/blog', sections: ['kancelaria', 'zasady', 'kontakt'] },
+  p6b: { home: '/przyklad-6b', blog: '/przyklad-6b/blog', sections: ['kancelaria', 'zasady', 'kontakt'] },
   p7: { home: '/przyklad-7', blog: '/przyklad-7/blog', sections: ['kancelaria', 'przebieg', 'adwokat', 'kontakt'] },
   p12: { home: '/przyklad-12', blog: '/przyklad-12/blog', sections: ['kancelaria', 'wyjscia', 'zasady', 'kontakt'] },
 };

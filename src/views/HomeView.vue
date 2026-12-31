@@ -44,6 +44,7 @@ import robe from '../assets/h9/toga-maska.webp';
 import '../assets/h10/fonts/fonts.css';
 import '../assets/h11/fonts/fonts.css';
 import clouds from '../assets/h12/chmury.webp';
+import jakubNoir from '../assets/team/jakub-noir-smooth.webp';
 import jakub from '../assets/team/jakub-smooth.webp';
 import { isRedDay, today } from '../components/calendar/dates';
 import EngravedPortrait from '../components/engraving/EngravedPortrait.vue';
@@ -55,7 +56,8 @@ import { examples } from '../router';
 
 // Examples shown as a poster; all others are plain buttons below.
 const POSTERS = {
-  6: { photo: jakub, colors: ['#FFFFFF', '#000000', '#1E7460'] },
+  6: { photo: jakubNoir, colors: ['#FFFFFF', '#000000', '#1E7460'] },
+  '6b': { photo: jakub, colors: ['#FFFFFF', '#000000', '#1E7460'] },
   7: { photo: jakub, colors: ['#E3EBE6', '#17332C', '#CF4526'] },
   8: { photo: jakub, colors: ['#35505E', '#EEF1EC', '#F0B45C'] },
   9: { photo: jakub, colors: ['#EFD2CB', '#151113', '#E9EE62'] },
@@ -164,7 +166,8 @@ function thread({ w, h }) {
   transform: translateX(-49%) scale(1.03);
 }
 
-.home__scene--6 {
+.home__scene--6,
+.home__scene--6b {
   background: linear-gradient(90deg, #FFFFFF 50%, #000000 50%);
 }
 

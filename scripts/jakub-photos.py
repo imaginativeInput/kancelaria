@@ -4,12 +4,13 @@ Source:  src/assets/team/jakub.png (cut-out with a soft edge, not part of the bu
          from the studio photo src/assets/h2/jakub-pyszynski.jpg; the face and figure are unchanged.
 Output, in src/assets/team:
     jakub-smooth.webp       the portrait in natural colours, with a clean edge around the head
-                            (Przykład 6 to 13 and the list of examples)
+                            (Przykład 6b to 13 and the list of examples)
     jakub-noir-smooth.webp  the same in black and white, only the green żabot and piping keep their
-                            colour (Przykład 6, the picture of "Jeden adwokat")
+                            colour (Przykład 6)
     jakub.webp, jakub-noir.webp
                             both with the edge as it was first cut; kept, but on no page
-    detal-*.webp            three details of the black and white portrait, on black (Przykład 6)
+    detal-*.webp            three details of the black and white portrait, on black (Przykład 6);
+                            detal-zegarek-kolor.webp is the watch in natural colours (Przykład 6b)
 and in src/assets/h9:
     toga-maska.webp     where the small print of Przykład 9 lies: the cloth of the robe, without
                         collar, cuffs, żabot, hands and watch; fainter in the shade of the folds
@@ -267,6 +268,13 @@ def tones(portrait):
     return out
 
 
+def detail(figure, name):
+    left, top, width = DETAILS[name]
+    on_black = Image.new('RGBA', figure.size, 'black')
+    on_black.alpha_composite(figure)
+    return on_black.convert('RGB').crop((left, top, left + width, top + round(width * 4 / 3))).resize(DETAIL_SIZE, Image.LANCZOS)
+
+
 def save(image, name, quality=84):
     path = ASSETS / f'{name}.webp'
     image.save(path, 'WEBP', quality=quality, alpha_quality=100, method=6)
@@ -277,20 +285,17 @@ def main():
     portrait = Image.open(SOURCE).convert('RGBA')
     clean = smooth_head(portrait)
     dark = noir(portrait)
-    on_black = Image.new('RGBA', dark.size, 'black')
-    on_black.alpha_composite(dark)
-    on_black = on_black.convert('RGB')
 
     pictures = {
         'team/jakub': lambda: portrait,
         'team/jakub-smooth': lambda: clean,
         'team/jakub-noir': lambda: dark,
         'team/jakub-noir-smooth': lambda: noir(clean),
+        'team/detal-zegarek-kolor': lambda: detail(portrait, 'detal-zegarek'),
         'h9/toga-maska': lambda: cloth(portrait),
     }
-    for name, (left, top, width) in DETAILS.items():
-        box = (left, top, left + width, top + round(width * 4 / 3))
-        pictures[f'team/{name}'] = lambda box=box: on_black.crop(box).resize(DETAIL_SIZE, Image.LANCZOS)
+    for name in DETAILS:
+        pictures[f'team/{name}'] = lambda name=name: detail(dark, name)
 
     # Packing the files takes the longest, so they are packed side by side.
     with ThreadPoolExecutor(max_workers=4) as pool:
