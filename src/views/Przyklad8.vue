@@ -59,7 +59,7 @@ const TALK = [
 
         <div class="scene">
           <div class="path"><div class="disc"></div></div>
-          <img class="portrait" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" />
+          <img class="portrait" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" />
         </div>
 
         <section id="pytania" class="questions" aria-labelledby="p8-questions">

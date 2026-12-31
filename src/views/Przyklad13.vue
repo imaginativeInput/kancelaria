@@ -121,7 +121,7 @@ onBeforeUnmount(() => {
             <p class="large">Obowiązuje mnie tajemnica adwokacka, także po zakończeniu sprawy.</p>
             <p>Zajmuję się prawem karnym, cywilnym, spadkowym i&nbsp;rodzinnym oraz sprawami dotyczącymi nieruchomości. Cenę znają Państwo, zanim zacznę.</p>
           </div>
-          <img class="quiet-photo" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" loading="lazy" />
+          <img class="quiet-photo" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" loading="lazy" />
         </div>
       </section>
 

@@ -74,7 +74,7 @@ const ROOMS = [
             <div class="clouds"></div>
             <p class="slogan slogan--light">Bywa więcej niż&nbsp;jedno.</p>
           </template>
-          <img class="figure" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem stoi w otwartych drzwiach, za nim niebo" fetchpriority="high" />
+          <img class="figure" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem stoi w otwartych drzwiach, za nim niebo" fetchpriority="high" />
           <div class="act">
             <a class="btn" :href="CTA.href">{{ CTA.label }}</a>
             <a class="tel" :href="PHONE.href">{{ PHONE.label }}</a>

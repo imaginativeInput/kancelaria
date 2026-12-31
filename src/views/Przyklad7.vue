@@ -171,7 +171,7 @@ function contactThread({ w }, at) {
           <p class="lawyer-name">Jakub Pyszyński</p>
           <p>Izba Adwokacka w&nbsp;Warszawie. Od pierwszej rozmowy do końca sprawy rozmawiają Państwo ze mną.</p>
         </div>
-        <img ref="photo" class="photo" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" loading="lazy" decoding="async" />
+        <img ref="photo" class="photo" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" loading="lazy" decoding="async" />
       </section>
 
       <section class="urgent pad" aria-labelledby="p7-urgent">

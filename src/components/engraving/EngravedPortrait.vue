@@ -5,7 +5,7 @@
 -->
 <script setup>
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import silhouette from '../../assets/team/jakub.webp';
+import silhouette from '../../assets/team/jakub-smooth.webp';
 import tones from '../../assets/h13/ryt.webp';
 import { engrave, loadTones } from './engrave';
 

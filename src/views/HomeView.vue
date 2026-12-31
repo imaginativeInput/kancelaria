@@ -44,7 +44,7 @@ import robe from '../assets/h9/toga-maska.webp';
 import '../assets/h10/fonts/fonts.css';
 import '../assets/h11/fonts/fonts.css';
 import clouds from '../assets/h12/chmury.webp';
-import jakub from '../assets/team/jakub.webp';
+import jakub from '../assets/team/jakub-smooth.webp';
 import { isRedDay, today } from '../components/calendar/dates';
 import EngravedPortrait from '../components/engraving/EngravedPortrait.vue';
 import GuillocheWheel from '../components/engraving/GuillocheWheel.vue';

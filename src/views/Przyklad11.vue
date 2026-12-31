@@ -115,7 +115,7 @@ onBeforeUnmount(() => {
           </div>
         </div>
         <div class="signature">
-          <img src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" />
+          <img src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" />
           <InkDrawing class="here" name="cross" :delay="1.5" />
           <span class="dots"></span>
           <p>czytelny podpis</p>

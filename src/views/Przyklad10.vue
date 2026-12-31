@@ -127,7 +127,7 @@ onBeforeUnmount(() => document.removeEventListener('visibilitychange', refresh))
       <section class="hero">
         <div class="pad">
           <CalendarSheets :date="shown" @show="seen = $event" />
-          <img class="portrait" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem przed kalendarzem" fetchpriority="high" />
+          <img class="portrait" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem przed kalendarzem" fetchpriority="high" />
         </div>
         <div class="desk">
           <div class="words" aria-live="polite">

@@ -3,11 +3,13 @@
 Source:  src/assets/team/jakub.png (cut-out with a soft edge, not part of the build). It was made
          from the studio photo src/assets/h2/jakub-pyszynski.jpg; the face and figure are unchanged.
 Output, in src/assets/team:
-    jakub.webp          the portrait in natural colours (Przykład 7 to 13)
-    jakub-smooth.webp   the same with a clean edge around the head, for a white page (Przykład 6)
-    jakub-noir.webp     black and white, only the green żabot and piping keep their colour (Przykład 6,
-                        the picture of "Jeden adwokat")
-    detal-*.webp        three details of the black and white portrait, on black (Przykład 6)
+    jakub-smooth.webp       the portrait in natural colours, with a clean edge around the head
+                            (Przykład 6 to 13 and the list of examples)
+    jakub-noir-smooth.webp  the same in black and white, only the green żabot and piping keep their
+                            colour (Przykład 6, the picture of "Jeden adwokat")
+    jakub.webp, jakub-noir.webp
+                            both with the edge as it was first cut; kept, but on no page
+    detal-*.webp            three details of the black and white portrait, on black (Przykład 6)
 and in src/assets/h9:
     toga-maska.webp     where the small print of Przykład 9 lies: the cloth of the robe, without
                         collar, cuffs, żabot, hands and watch; fainter in the shade of the folds
@@ -272,6 +274,7 @@ def save(image, name, quality=84):
 
 def main():
     portrait = Image.open(SOURCE).convert('RGBA')
+    clean = smooth_head(portrait)
     dark = noir(portrait)
     on_black = Image.new('RGBA', dark.size, 'black')
     on_black.alpha_composite(dark)
@@ -279,8 +282,9 @@ def main():
 
     pictures = {
         'team/jakub': lambda: portrait,
-        'team/jakub-smooth': lambda: smooth_head(portrait),
+        'team/jakub-smooth': lambda: clean,
         'team/jakub-noir': lambda: dark,
+        'team/jakub-noir-smooth': lambda: noir(clean),
         'h9/toga-maska': lambda: cloth(portrait),
     }
     for name, (left, top, width) in DETAILS.items():
@@ -290,7 +294,7 @@ def main():
     # Packing the files takes the longest, so they are packed side by side.
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = [pool.submit(lambda name=name, make=make: save(make(), name)) for name, make in pictures.items()]
-        jobs.append(pool.submit(lambda: save(tones(portrait), 'h13/ryt', 66)))
+        jobs.append(pool.submit(lambda: save(tones(clean), 'h13/ryt', 66)))
         for job in jobs:
             job.result()
 

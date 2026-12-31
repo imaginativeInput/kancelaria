@@ -17,7 +17,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, useId } from 'vue';
 import mask from '../../assets/h9/toga-maska.webp';
-import portrait from '../../assets/team/jakub.webp';
+import portrait from '../../assets/team/jakub-smooth.webp';
 import { CODE } from './code';
 import { HEIGHT, PARTS, WIDTH, nearest, stripes } from './stripes';
 

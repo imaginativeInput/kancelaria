@@ -23,7 +23,7 @@ import { useInView } from '../composables/useInView';
 import { useIsMobile } from '../composables/useIsMobile';
 import paper from '../assets/h6/na-pismie.webp';
 import seal from '../assets/h6/w-tajemnicy.webp';
-import portrait from '../assets/team/jakub-noir.webp';
+import portrait from '../assets/team/jakub-noir-smooth.webp';
 import detailWatch from '../assets/team/detal-zegarek.webp';
 
 const isMobile = useIsMobile();

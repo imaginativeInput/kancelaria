@@ -131,12 +131,13 @@ frame, keeping the top. After replacing an original, run:
 python3 scripts/team-photos.py   # needs Pillow: python3 -m pip install Pillow
 ```
 
-Przykład 6 to 10 use another cut-out of the same photo, with a softer edge, and
+Przykład 6 to 13 use another cut-out of the same photo, with a softer edge, and
 pictures made from it: the figure in colour, in black and white with a green żabot, three
-details, and a mask of the cloth of the robe, which keeps the print of Przykład 9 off the collar, the
-żabot and the hands. `jakub-smooth.webp`, in the first screen of Przykład 6, is a copy with a clean
-edge around the head, because half of him stands on white there. The source is
-`src/assets/team/jakub.png`. After replacing it, or changing the green of Przykład 6, run:
+details, a mask of the cloth of the robe, which keeps the print of Przykład 9 off the collar, the
+żabot and the hands, and the tones for the engraving of Przykład 13. The pages show the figure with
+a clean edge around the head (`jakub-smooth.webp`, `jakub-noir-smooth.webp`). `jakub.webp` and
+`jakub-noir.webp` have the edge as it was first cut; they are kept, but no page uses them. The
+source is `src/assets/team/jakub.png`. After replacing it, or changing the green of Przykład 6, run:
 
 ```bash
 python3 scripts/jakub-photos.py   # needs Pillow and numpy
