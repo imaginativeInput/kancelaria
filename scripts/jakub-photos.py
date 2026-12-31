@@ -111,6 +111,7 @@ def cloth(portrait):
 
     # A little inside the figure, so that no letter hangs over its edge.
     mask *= np.asarray(portrait.getchannel('A').filter(ImageFilter.MinFilter(7)).filter(ImageFilter.GaussianBlur(2))).astype(np.float64) / 255
+    mask[:600] = 0  # his hair and pupils are as dark as the robe, which starts below the collar
 
     light = np.clip((0.30 * r + 0.59 * g + 0.11 * b) / 0.17, 0, 1)
     light = np.asarray(Image.fromarray((light * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5))).astype(np.float64) / 255
