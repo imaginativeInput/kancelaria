@@ -83,7 +83,7 @@ const unfolded = useInView(urgent, '-25%');
           <span class="say-a wide">Sprawa <br />ma dwie <br />strony.</span>
           <span class="say-b wide">Stoję <br />po Państwa <br />stronie.</span>
         </p>
-        <div class="stage"><img class="portrait" src="../assets/team/jakub.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
+        <div class="stage"><img class="portrait" src="../assets/team/jakub-smooth.webp" width="1110" height="1898" alt="Adwokat Jakub Pyszyński w todze z zielonym żabotem" fetchpriority="high" /></div>
         <div class="who">
           <h1>Kancelaria&nbsp;Adwokacka Piaseczno</h1>
           <p>Pomagam osobom prywatnym i&nbsp;małym firmom. W&nbsp;kancelarii lub online.</p>

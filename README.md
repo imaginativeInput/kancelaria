@@ -134,8 +134,9 @@ python3 scripts/team-photos.py   # needs Pillow: python3 -m pip install Pillow
 Przykład 6 to 10 use another cut-out of the same photo, with a softer edge, and
 pictures made from it: the figure in colour, in black and white with a green żabot, three
 details, and a mask of the cloth of the robe, which keeps the print of Przykład 9 off the collar, the
-żabot and the hands. The source is `src/assets/team/jakub.png`. After replacing it, or changing the
-green of Przykład 6, run:
+żabot and the hands. `jakub-smooth.webp`, in the first screen of Przykład 6, is a copy with a clean
+edge around the head, because half of him stands on white there. The source is
+`src/assets/team/jakub.png`. After replacing it, or changing the green of Przykład 6, run:
 
 ```bash
 python3 scripts/jakub-photos.py   # needs Pillow and numpy

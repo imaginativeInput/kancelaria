@@ -3,7 +3,8 @@
 Source:  src/assets/team/jakub.png (cut-out with a soft edge, not part of the build). It was made
          from the studio photo src/assets/h2/jakub-pyszynski.jpg; the face and figure are unchanged.
 Output, in src/assets/team:
-    jakub.webp          the portrait in natural colours (Przykład 6 to 13)
+    jakub.webp          the portrait in natural colours (Przykład 7 to 13)
+    jakub-smooth.webp   the same with a clean edge around the head, for a white page (Przykład 6)
     jakub-noir.webp     black and white, only the green żabot and piping keep their colour (Przykład 6,
                         the picture of "Jeden adwokat")
     detal-*.webp        three details of the black and white portrait, on black (Przykład 6)
@@ -20,6 +21,7 @@ Needs Pillow with WebP support and numpy (python3 -m pip install Pillow numpy).
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from statistics import NormalDist
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -49,6 +51,13 @@ CUFFS = [
     [(605, 1345), (640, 1400), (700, 1487), (800, 1588), (912, 1668), (912, 1690), (790, 1850), (560, 1650), (490, 1600), (430, 1470)],
     [(134, 1486), (300, 1390), (352, 1486), (420, 1700), (150, 1770), (110, 1560)],
 ]
+
+# The top of the ear on the left, up to the hair, traced from the studio photo, in px of the source.
+# The cut-out has a wedge of the studio wall there and misses the rounding of the ear.
+EAR_BOX = (350, 265, 410, 305)
+EAR = [(370.6, 296), (370.2, 292), (369.5, 289), (369.9, 286.2), (371.4, 284.3), (373.8, 283.2), (377.2, 282.9),
+       (380.4, 284), (383.4, 286.2), (386, 288.8), (387.9, 290.2), (388.6, 288), (388.2, 282), (387.4, 276),
+       (386.6, 270), (386, 264), (410, 264), (410, 305), (371, 305)]
 
 
 def noir(portrait):
@@ -116,6 +125,77 @@ def gauss(values, sigma):
         padded = np.pad(values, ((n, n), (0, 0)), 'edge')
         values = sum(k * padded[i:i + values.shape[0]] for i, k in enumerate(kernel)).T
     return values.astype(np.float32)
+
+
+def ramp(values, start, end):
+    """0 up to start, 1 from end on, with a soft climb between."""
+    t = np.clip((values - start) / (end - start), 0, 1)
+    return (t * t * (3 - 2 * t)).astype(np.float32)
+
+
+def smooth_head(portrait):
+    """The portrait with a clean edge from the temples down to the collar.
+
+    The cut-out goes round the head in steps of a pixel and keeps a thin dark rim of the studio wall.
+    Here the outline is drawn again as an even line, and the rim takes its colour from just inside it.
+    The hair on top, the robe and everything further inside stay as they are.
+    """
+    rgba = np.asarray(portrait).astype(np.float32)
+    rgb, a = rgba[..., :3], rgba[..., 3] / 255
+    y, x = np.mgrid[0:portrait.height, 0:portrait.width].astype(np.float32)
+    left = x < 540  # the nose
+
+    share = np.linspace(0.0005, 0.9995, 2000)
+    sigmas = np.array([NormalDist().inv_cdf(value) for value in share])
+
+    def depth(mask, sigma):  # px inside the edge of the mask, evened out over about sigma px
+        return np.interp(gauss(mask, sigma), share, sigmas).astype(np.float32) * sigma
+
+    # Ear, cheek and neck in the light: skin is where red leads blue, which the grey wall never does.
+    inner = depth(a, 2)
+    warm = np.clip(rgb[..., 0] - rgb[..., 2], 0, None) * (a > 0.5)
+    deep = (inner > 4).astype(np.float32)
+    usual = gauss(warm * deep, 3) / np.maximum(gauss(deep, 3), 1e-3)
+    skin = np.clip((gauss(warm, 0.7) / np.maximum(usual, 12) - 0.5) * 1.6 + 0.5, 0, 1)
+    skin = np.maximum(np.minimum(a, skin), inner > 5)
+    by_skin = left * ramp(y, 290, 294) * (1 - ramp(y, 512, 524))
+    shape = a * (1 - by_skin) + skin * by_skin
+
+    # The top of that ear goes by its outline.
+    x0, y0, x1, y1 = EAR_BOX
+    outline = Image.new('L', ((x1 - x0) * 8, (y1 - y0) * 8), 0)
+    ImageDraw.Draw(outline).polygon([((u - x0) * 8, (v - y0) * 8) for u, v in EAR], fill=255)
+    ear = np.zeros_like(a)
+    ear[y0:y1, x0:x1] = np.asarray(outline.resize((x1 - x0, y1 - y0), Image.BOX)).astype(np.float32) / 255
+    by_outline = (x >= x0) * (x < 392) * (y > 274) * (1 - ramp(y, 291, 295))
+    shape = (shape * (1 - by_outline) + ear * by_outline).astype(np.float32)
+    exact = np.maximum(by_skin, by_outline).astype(np.float32)
+
+    # Long runs are evened out over 5 px, corners (ears, collar) far less, so that they stay corners.
+    # Where the outline still is that of the cut-out, it moves 1 px inwards, off the dark rim.
+    inset = 1 - 0.8 * gauss(exact, 2)
+    fine = depth(shape, 2) * (1 - exact) + depth(shape, 1.3) * exact - inset
+    wide = depth(shape, 5) - inset
+    corner = ramp(np.abs(np.clip(fine, -4, 4) - np.clip(wide, -4, 4)), 0.8, 1.8)
+    corner = np.clip(gauss(corner, 2) * 1.6, 0, 1)
+    inside = wide * (1 - corner) + fine * corner
+
+    # Where all this applies. The hair on the right was cut softly and is left alone.
+    part = np.where(left, ramp(y, 104, 140), ramp(y, 215, 265)) * (1 - ramp(y, 520, 560))
+    alpha = a * (1 - part) + np.clip(inside / 1.9 + 0.5, 0, 1) * part
+
+    clean = (inside > 2.6).astype(np.float32)
+    fill = np.zeros_like(rgb)
+    filled = np.zeros(a.shape, bool)
+    for sigma in (1.2, 2, 4):  # from the nearest clean pixels, further out from further away
+        weight = gauss(clean, sigma)
+        colour = np.stack([gauss(rgb[..., i] * clean, sigma) for i in range(3)], -1) / np.maximum(weight, 1e-4)[..., None]
+        use = ~filled & (weight > 0.02)
+        fill[use] = colour[use]
+        filled |= use
+    mix = ((1 - ramp(inside, 1.1, 3.6)) * part * filled)[..., None]
+    out = np.dstack([rgb * (1 - mix) + fill * mix, alpha * 255])
+    return Image.fromarray(out.round().clip(0, 255).astype(np.uint8))
 
 
 def tones(portrait):
@@ -199,6 +279,7 @@ def main():
 
     pictures = {
         'team/jakub': lambda: portrait,
+        'team/jakub-smooth': lambda: smooth_head(portrait),
         'team/jakub-noir': lambda: dark,
         'h9/toga-maska': lambda: cloth(portrait),
     }
