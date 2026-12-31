@@ -1,5 +1,5 @@
 <!--
-  "Zgłoszenie sprawy": the contact form of Przykład 6 to 13. It asks for the same things as the
+  "Zgłoszenie sprawy": the contact form of Przykład 6 to 12. It asks for the same things as the
   forms of the older examples, but shows only what is needed to call back; the date and the other
   parties wait behind "Termin i inne osoby".
 

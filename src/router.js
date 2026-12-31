@@ -13,11 +13,8 @@ export const examples = [
   { n: '6b', name: 'Toga · w kolorze', component: () => import('./views/Przyklad6b.vue'), blog: () => import('./views/Przyklad6bBlog.vue') },
   { n: '7', name: 'Nitka', component: () => import('./views/Przyklad7.vue'), blog: () => import('./views/Przyklad7Blog.vue') },
   { n: '8', name: 'Rozmowa', component: () => import('./views/Przyklad8.vue') },
-  { n: '9', name: 'Drobny druk', component: () => import('./views/Przyklad9.vue') },
-  { n: '10', name: 'Kalendarz', component: () => import('./views/Przyklad10.vue') },
   { n: '11', name: 'Słowo', component: () => import('./views/Przyklad11.vue') },
   { n: '12', name: 'Wyjście', component: () => import('./views/Przyklad12.vue'), blog: () => import('./views/Przyklad12Blog.vue') },
-  { n: '13', name: 'Fortuna', component: () => import('./views/Przyklad13.vue') },
 ];
 
 const routes = [

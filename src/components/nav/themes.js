@@ -50,12 +50,9 @@ const FONTS = {
   mona: `'Mona Sans', ${SANS}`,
   ysabeau: `Ysabeau, ${SANS}`,
   commissioner: `Commissioner, ${SANS}`,
-  redaction: "Redaction, Georgia, 'Times New Roman', serif",
-  besley: "Besley, Georgia, 'Times New Roman', serif",
   literata: "Literata, Georgia, 'Times New Roman', serif",
   instrument: `'Instrument Sans', ${SANS}`,
   bagnard: "'Bagnard PL', Georgia, 'Times New Roman', serif",
-  bona: "'Bona Nova', Georgia, 'Times New Roman', serif",
 };
 
 const KANCELARIA = 'Kancelaria Adwokacka';
@@ -344,67 +341,6 @@ export const NAV_THEMES = {
     },
   },
 
-  // Przykład 9 · Drobny druk
-  p9: {
-    desktop: 'bar',
-    mobile: 'bar',
-    sub: KANCELARIA,
-    vars: {
-      '--nav-ink': '#151113',
-      '--nav-muted': '#5C4643',
-      '--nav-line': '#151113',
-      '--nav-rule': 'none',
-      '--nav-font': FONTS.redaction,
-      '--nav-font-display': FONTS.redaction,
-      '--nav-focus': '#151113',
-      '--nav-cta-hover-bg': '#151113',
-      '--nav-cta-hover-ink': '#E9EE62',
-      '--nav-brand-font': FONTS.redaction,
-      '--nav-brand-weight': '700',
-      '--nav-brand-track': '-0.01em',
-      '--nav-brand-case': 'none',
-      '--nav-brand-size': '24px',
-      '--nav-brand-size-m': '22px',
-      '--nav-menu-bg': '#EFD2CB',
-      '--nav-menu-rule': 'rgba(21, 17, 19, 0.2)',
-      '--nav-menu-link-weight': '400',
-      '--nav-menu-cta-bg': '#E9EE62',
-      '--nav-menu-cta-ink': '#151113',
-      '--nav-menu-cta-hover': '#DFE54A',
-    },
-  },
-
-  // Przykład 10 · Kalendarz. On Sundays and holidays the page behind the header is red; the page
-  // then sets --p10-ink and the like. The menu panel, outside the page, keeps the plain colours.
-  p10: {
-    desktop: 'bar',
-    mobile: 'bar',
-    sub: KANCELARIA,
-    vars: {
-      '--nav-ink': 'var(--p10-ink, #17110D)',
-      '--nav-muted': 'var(--p10-muted, #5B4628)',
-      '--nav-line': 'var(--p10-ink, #17110D)',
-      '--nav-rule': 'none',
-      '--nav-font': FONTS.besley,
-      '--nav-font-display': FONTS.besley,
-      '--nav-focus': 'var(--p10-ink, #17110D)',
-      '--nav-cta-hover-bg': 'var(--p10-ink, #17110D)',
-      '--nav-cta-hover-ink': 'var(--p10-sheet, #F1D795)',
-      '--nav-brand-font': FONTS.besley,
-      '--nav-brand-weight': '700',
-      '--nav-brand-track': '-0.02em',
-      '--nav-brand-case': 'none',
-      '--nav-brand-size': '22px',
-      '--nav-brand-size-m': '20px',
-      '--nav-menu-bg': '#F1D795',
-      '--nav-menu-rule': 'rgba(23, 17, 13, 0.2)',
-      '--nav-menu-link-weight': '600',
-      '--nav-menu-cta-bg': '#B5261A',
-      '--nav-menu-cta-ink': '#FFF3D6',
-      '--nav-menu-cta-hover': '#961E14',
-    },
-  },
-
   // Przykład 11 · Słowo
   p11: {
     desktop: 'bar',
@@ -463,37 +399,6 @@ export const NAV_THEMES = {
       '--nav-menu-cta-bg': '#DE6B2F',
       '--nav-menu-cta-ink': '#2B1A12',
       '--nav-menu-cta-hover': '#C6DFEC',
-    },
-  },
-
-  // Przykład 13 · Fortuna
-  p13: {
-    desktop: 'bar',
-    mobile: 'bar',
-    sub: KANCELARIA,
-    vars: {
-      'font-variant-numeric': 'lining-nums', // Bona Nova's own digits hang below the line
-      '--nav-ink': '#2A1233',
-      '--nav-muted': '#5D4866',
-      '--nav-line': '#2A1233',
-      '--nav-rule': 'none',
-      '--nav-font': FONTS.bona,
-      '--nav-font-display': FONTS.bona,
-      '--nav-focus': '#2A1233',
-      '--nav-cta-hover-bg': '#2A1233',
-      '--nav-cta-hover-ink': '#EAE4EC',
-      '--nav-brand-font': FONTS.bona,
-      '--nav-brand-weight': '700',
-      '--nav-brand-track': '-0.01em',
-      '--nav-brand-case': 'none',
-      '--nav-brand-size': '25px',
-      '--nav-brand-size-m': '22px',
-      '--nav-menu-bg': '#EAE4EC',
-      '--nav-menu-rule': 'rgba(42, 18, 51, 0.2)',
-      '--nav-menu-link-weight': '400',
-      '--nav-menu-cta-bg': '#2A1233',
-      '--nav-menu-cta-ink': '#EAE4EC',
-      '--nav-menu-cta-hover': '#44214F',
     },
   },
 };

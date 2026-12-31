@@ -1,7 +1,7 @@
 # Przykłady — Kancelaria Adwokacka Jakub Pyszyński
 
 Vue 3 + Vite app that shows several designs of the firm's main page side by side: five made from
-static design exports (H1–H5) and five later ones, made here for the firm of one advocate (H6–H10).
+static design exports (H1–H5) and five later ones, made here for the firm of one advocate (H6–H8, H11, H12).
 
 ```bash
 npm install
@@ -14,7 +14,7 @@ npm run preview   # serve the build
 
 | Path           | Page                                  |
 | -------------- | ------------------------------------- |
-| `/`            | List of the examples: 6–13 (incl. 6b) as posters, 1–5 (incl. 2b) as buttons |
+| `/`            | List of the examples: 6–12 (incl. 6b) as posters, 1–5 (incl. 2b) as buttons |
 | `/przyklad-1`  | H1 · Kolumnada                                  |
 | `/przyklad-2`  | H2 · Biblioteka                                 |
 | `/przyklad-2b` | H2b · Biblioteka (czerń, zieleń, niebieski)     |
@@ -25,10 +25,13 @@ npm run preview   # serve the build
 | `/przyklad-6b` | H6b · Toga (zdjęcia w kolorze)                  |
 | `/przyklad-7`  | H7 · Nitka                                      |
 | `/przyklad-8`  | H8 · Rozmowa                                    |
-| `/przyklad-9`  | H9 · Drobny druk                                |
-| `/przyklad-10` | H10 · Kalendarz                                 |
+| `/przyklad-11` | H11 · Słowo                                     |
+| `/przyklad-12` | H12 · Wyjście                                   |
 
-## Przykład 6 to 10
+There is no 9, 10 or 13. These examples were removed, and the others kept their numbers, so that
+their addresses still work; a removed address leads to the list. Commit `8ae5a34` still has all three.
+
+## Przykład 6 to 12
 
 These five show Jakub Pyszyński as the only lawyer and speak in the first person. They keep text
 short: a headline, then a line or two. Each uses three colours, in shares close to 60 / 30 / 10.
@@ -38,14 +41,14 @@ short: a headline, then a line or two. Each uses three colours, in shares close 
 | 6 Toga | "Sprawa ma dwie strony": the page has a white and a black half and he stands on the line. The photos are black and white; only the żabot keeps its green, which also marks what can be pressed. | white, black, `#1E7460` | Mona Sans |
 | 7 Nitka | "Po nitce do kłębka": one red thread runs from the full stop of the headline to the contact form, tangled at first, wound into a ball at the end. | `#E3EBE6`, `#17332C`, `#CF4526` | Ysabeau |
 | 8 Rozmowa | "Słucham.": the page is a conversation, and he stays opposite the reader while the questions pass. | `#35505E`, `#EEF1EC`, `#F0B45C` (text on light: `#14222A`) | Commissioner |
-| 9 Drobny druk | "Czytam drobny druk.": the pinstripes of his robe are lines of the Civil Code. A magnifying glass follows the mouse or finger and rests on a marked phrase; below, three provisions stand next to their meaning in plain Polish. | `#EFD2CB`, `#151113`, `#E9EE62` | Redaction |
-| 10 Kalendarz | "Prawo liczy dni.": he stands in front of a tear-off calendar that shows today. Pick the letter you got, and the sheets fall down to the last day of the deadline. On Sundays and holidays the sheet is red. | `#F1D795`, `#17110D`, `#B5261A` | Besley |
+| 11 Słowo | "Dałem słowo.": the slogan gathers from loose letters, and he stands where a form asks for a signature. Below, the oath he took, marked by hand, with notes on what it means for a client. | `#F6F7F6`, `#14163A`, `#2B3FD0` | Literata |
+| 12 Wyjście | "Szukam wyjścia.": he stands in the doorway of a dark room, and the door behind him opens onto the sky. Outside are four doors that the law leaves ajar. | `#C6DFEC`, `#2B1A12`, `#DE6B2F` | Bagnard, Instrument Sans |
 
 Przykład 6b is Przykład 6 with every photo in natural colours. `Przyklad6b.vue` only hands other
 `photos` to `Przyklad6.vue`, so a change to the text or layout of 6 shows in both.
 
-Texts are at the top of each view (`SENTENCE`, `RULES`, `STEPS`, `TALK`, `PLAIN`, `LETTERS`) or in its
-template.
+Texts are at the top of each view (`SENTENCE`, `RULES`, `STEPS`, `TALK`, `OATH`, `DOORS`, `ROOMS`) or in
+its template.
 Every page has the heading `<h1>Kancelaria Adwokacka Piaseczno</h1>`, for search engines; the
 slogan above it is not a heading.
 
@@ -56,33 +59,23 @@ slogan above it is not a heading.
   positions of the elements it passes, and again when the section changes size; `geometry.js` has
   the shapes. Each stretch must start where the one above ended, so when you move a section of
   Przykład 7, check the functions `heroThread` … `contactThread` in the view.
-- **Printed robe:** `src/components/print`. `PrintedRobe.vue` lays the text of `code.js` over the
-  photo as graphics; the photo itself is not changed. `stripes.js` runs the lines along outlines
-  measured on this photo, so a new photo needs new outlines. `MARKS` lists the marked phrases and
-  where they lie.
-- **Calendar:** `src/components/calendar`. `CalendarSheets.vue` shows a date and tears the sheets
-  off; `dates.js` knows the days off and counts the deadlines. The same rules give the day by which
-  he answers ("Ja też mam termin."). The calculator only works out a date: nothing is sent or saved.
+- **Ink:** `src/components/ink`, the loose letters, pen marks and painted edge of Przykład 11.
+- **Doors:** `src/components/doors`, the opening door, the doors ajar and the rooms of Przykład 12.
+  Its clouds are drawn by `scripts/chmury.py`.
 - **Motion:** one movement each (the black half slides in, the thread is drawn, the disc rises, the
-  headline gets sharp like a better and better copy, yesterday's sheet is torn off). With reduced
-  motion switched on in the system, everything is in place at once.
+  letters gather, the door opens). With reduced motion switched on in the system, everything is in
+  place at once.
 
 ### Law on the pages
 
-Przykład 9 and 10 quote the law and count with it. The texts were compared with the unified texts
-published by the Sejm. Before one of them goes live, the advocate should confirm the lines in plain
-Polish and the deadlines, and they need another look whenever the codes change.
+Przykład 11 and 12 quote the law or sum it up. Before one of them goes live, the advocate should
+confirm these lines, and they need another look whenever the law changes.
 
 | Where | What | Text as of |
 | --- | --- | --- |
-| `print/code.js` | 29 articles of the Civil Code (k.c.), word for word | 3 Nov 2026 |
-| `PLAIN` in `Przyklad9.vue` | art. 394 § 1 and 1015 § 2 k.c., art. 175 § 1 k.p.k. | 3 Nov and 10 Dec 2026 |
-| `LETTERS` in `Przyklad10.vue` | payment order: art. 480² § 2 k.p.c.; penal order: art. 506 § 1 k.p.k.; inheritance: art. 1015 § 1 k.c. | 9 Dec, 10 Dec and 3 Nov 2026 |
-| `calendar/dates.js` | how a deadline is counted: art. 111, 112, 115 k.c. and art. 123 k.p.k.; days off: act of 18 January 1951 | as above |
-| "Najwyżej 48" in `Przyklad10.vue` | art. 41 (3) of the Constitution, art. 248 k.p.k. | as above |
-
-For a payment order the page counts two weeks, the term in "postępowanie upominawcze"; in
-"postępowanie nakazowe" it is a month, and the page says so.
+| `OATH` in `Przyklad11.vue` | the oath, art. 5 of Prawo o adwokaturze, word for word | 19 Oct 2026 |
+| "Po zatrzymaniu…" in `Przyklad11.vue` | art. 245 § 1 k.p.k. | not noted |
+| `DOORS` in `Przyklad12.vue` | art. 367 § 1 and 505 k.p.c., art. 246 § 1 and 444 § 1 k.p.k., art. 1020 k.c. | Nov and Dec 2026 |
 
 ## Blog
 
@@ -107,7 +100,7 @@ To give another example a blog: add it to `BLOG_SITES` (`src/components/blog/sit
 
 ## Responsiveness
 
-Przykład 6 to 10 have one markup for all widths; only the header is switched. In 1 to 5,
+Przykład 6 to 12 have one markup for all widths; only the header is switched. In 1 to 5,
 each `src/views/PrzykladN.vue` contains both the desktop (1440) and phone (390)
 markup of its design. `useIsMobile()` (`src/composables/useIsMobile.js`) switches
 between them with `v-if` at **768px**: below it the phone design is shown, above
@@ -136,14 +129,12 @@ frame, keeping the top. After replacing an original, run:
 python3 scripts/team-photos.py   # needs Pillow: python3 -m pip install Pillow
 ```
 
-Przykład 6 to 13 use another cut-out of the same photo, with a softer edge, and
-pictures made from it: the figure in colour, in black and white with a green żabot, three
-details (the watch also in colour, for 6b), a mask of the cloth of the robe, which keeps the
-print of Przykład 9 off the collar, the żabot and the hands, and the tones for the engraving of
-Przykład 13. The pages show the figure with a clean edge around the head (`jakub-smooth.webp`,
-`jakub-noir-smooth.webp`). `jakub.webp` and `jakub-noir.webp` have the edge as it was first cut;
-they are kept, but no page uses them. The source is `src/assets/team/jakub.png`. After replacing
-it, or changing the green of Przykład 6, run:
+Przykład 6 to 12 use another cut-out of the same photo, with a softer edge, and
+pictures made from it: the figure in colour, in black and white with a green żabot, and three
+details (the watch also in colour, for 6b). The pages show the figure with a clean edge around
+the head (`jakub-smooth.webp`, `jakub-noir-smooth.webp`). `jakub.webp` and `jakub-noir.webp` have
+the edge as it was first cut; they are kept, but no page uses them. The source is
+`src/assets/team/jakub.png`. After replacing it, or changing the green of Przykład 6, run:
 
 ```bash
 python3 scripts/jakub-photos.py   # needs Pillow and numpy
@@ -172,7 +163,7 @@ oraz sprawami dotyczącymi nieruchomości." Criminal law comes first, because it
 his main field; family law comes last and stays for search engines. The "Rodzaj
 sprawy" list in the contact forms keeps the same order. The sentence is in the
 "Kancelaria" section of Przykład 1, 3, 4 and 5, and at the start of "Zespół
-Adwokatów" in 2 and 2b. Przykład 6 to 13 have the same sentence in the first
+Adwokatów" in 2 and 2b. Przykład 6 to 12 have the same sentence in the first
 person ("Zajmuję się prawem…"). In 6 and 6b each field in it can be pressed, and one
 line below says what it covers.
 There is no section, list or menu item for them, and no numbered lists
@@ -206,20 +197,20 @@ A page uses it like this:
 `blog` (the address of the example's blog) adds the item "Blog" before "Kontakt". On the blog, `home`
 (the address of the main page) makes the section items, the brand and "Umów konsultację" lead back.
 
-- `theme` is a key of `NAV_THEMES` in `themes.js` (`p1`, `p2`, `p2b`, `p3` … `p10`).
+- `theme` is a key of `NAV_THEMES` in `themes.js` (`p1`, `p2`, `p2b`, `p3` … `p12`).
 - `sections` lists the ids of the page's sections the menu should link to. A page
   gets a menu item only for a section it actually has.
 
 | Item | Section id | Examples that have it |
 | ---- | ---------- | --------------------- |
-| Kancelaria | `kancelaria` | 1, 3, 4, 5, 6, 6b, 7, 9, 10 |
+| Ślubowanie | `slubowanie` | 11 |
+| Kancelaria | `kancelaria` | 1, 3, 4, 5, 6, 6b, 7, 11, 12 |
 | Zespół | `zespol` | 1 to 5 |
-| Zasady | `zasady` | 6, 6b |
-| Jak pracuję | `przebieg` | 7, 10 |
+| Wyjścia | `wyjscia` | 12 |
+| Zasady | `zasady` | 6, 6b, 12 |
+| Jak pracuję | `przebieg` | 7 |
 | Adwokat | `adwokat` | 7 |
 | Pytania | `pytania` | 8 |
-| Po polsku | `przeklad` | 9 |
-| Mój drobny druk | `warunki` | 9 |
 | Kontakt | `kontakt` | all |
 
 The menu panel closes on Escape, on a click outside it, and when a menu item is
